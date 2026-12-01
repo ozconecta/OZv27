@@ -319,7 +319,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
 
               {/* Carousel Controls: Bar Indicators + Prev/Next + Pause */}
               <div className="flex items-center justify-between pt-4 border-t border-[#27272A]">
-                <div className="flex items-center gap-2.5" role="tablist" aria-label="Slides dos pilares OZ Digital">
+                <div className="flex items-center gap-2.5" role="tablist" aria-label="Slides dos pilares OZCONECTA">
                   {HERO_SLIDES.map((slide, index) => {
                     const isActive = index === activeIndex;
                     return (

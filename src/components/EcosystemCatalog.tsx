@@ -241,7 +241,7 @@ export const EcosystemCatalog: React.FC<EcosystemCatalogProps> = ({
         <div
           className="mt-10 flex items-center justify-start sm:justify-center gap-2 sm:gap-6 border-b border-[#27272A] overflow-x-auto"
           role="tablist"
-          aria-label="Filtrar ecossistema OZ Digital"
+          aria-label="Filtrar ecossistema OZCONECTA"
         >
           {TABS.map((tab) => {
             const isActive = activeTab === tab.id;

@@ -51,7 +51,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentSlug, onNavigatePage }) =
   };
 
   const whatsappHref = buildWhatsAppUrl(
-    'Olá equipe OZ Digital! Gostaria de conversar sobre soluções SaaS, sistemas sob medida ou VPS cPanel.'
+    'Olá equipe OZCONECTA! Gostaria de conversar sobre soluções SaaS, sistemas sob medida ou VPS cPanel.'
   );
 
   return (
@@ -65,7 +65,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentSlug, onNavigatePage }) =
         >
           <OzGeometricLogo className="w-7 h-7 shrink-0" />
           <span className="font-display font-extrabold tracking-tight text-base sm:text-lg text-[#F8FAFC]">
-            OZ DIGITAL
+            OZCONECTA
           </span>
         </a>
 

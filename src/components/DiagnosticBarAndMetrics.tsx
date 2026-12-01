@@ -132,7 +132,7 @@ export const DiagnosticBarAndMetrics: React.FC<DiagnosticBarAndMetricsProps> = (
                 Infraestrutura própria e código de produção sem atalhos.
               </h3>
               <p className="text-sm text-zinc-300 mt-3 leading-relaxed">
-                Cada sistema, site ou servidor entregue pela OZ Digital opera com métricas monitoradas e foco em receita recorrente.
+                Cada sistema, site ou servidor entregue pela OZCONECTA opera com métricas monitoradas e foco em receita recorrente.
               </p>
             </div>
 

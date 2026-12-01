@@ -32,7 +32,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
   if (!item) return null;
 
   const whatsappItemHref = buildWhatsAppUrl(
-    `Olá OZ Digital! Tenho interesse na solução "${item.name}" (${item.contractModel}) e gostaria de detalhes técnicos.`
+    `Olá OZCONECTA! Tenho interesse na solução "${item.name}" (${item.contractModel}) e gostaria de detalhes técnicos.`
   );
 
   return (
@@ -202,7 +202,7 @@ export const RoadmapModal: React.FC<RoadmapModalProps> = ({ isOpen, onClose }) =
 
         <div className="p-6 space-y-6">
           <p className="text-sm text-zinc-300 leading-relaxed">
-            O MVP 2 da OZ Digital conecta automaticamente atendimento no WhatsApp, qualificação contextual por IA e gravação estruturada no OZGESTOR — sem substituir o atendimento humano consultivo na etapa de fechamento.
+            O MVP 2 da OZCONECTA conecta automaticamente atendimento no WhatsApp, qualificação contextual por IA e gravação estruturada no OZGESTOR — sem substituir o atendimento humano consultivo na etapa de fechamento.
           </p>
 
           <div className="space-y-3">
@@ -284,7 +284,7 @@ export const BlogModal: React.FC<BlogModalProps> = ({ isOpen, onClose }) => {
           <div>
             <div className="font-mono text-xs text-[#F97316]">ENGENHARIA &amp; AQUISIÇÃO B2B</div>
             <h2 id="blog-modal-title" className="font-display font-bold text-2xl text-[#0F172A] mt-0.5">
-              Notas Técnicas OZ Digital
+              Notas Técnicas OZCONECTA
             </h2>
           </div>
           <button

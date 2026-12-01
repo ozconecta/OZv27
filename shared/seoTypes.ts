@@ -73,18 +73,18 @@ export const DEFAULT_SEO_PAGES: PageSeoRecord[] = [
       'Plataformas próprias por assinatura, software B2B exclusivo, servidores NVMe gerenciados e aquisição orgânica SEO/GEO.',
     focusKeyword: 'engenharia saas e vps cpanel',
     secondaryKeywords: ['sistemas sob medida b2b', 'gestorplus', 'ozgestor crm', 'seo e geo'],
-    seoTitle: 'OZ Digital — Engenharia SaaS, Sistemas Sob Medida & VPS cPanel',
+    seoTitle: 'OZCONECTA — Engenharia SaaS, Sistemas Sob Medida & VPS cPanel',
     metaDescription:
       'Assine produtos SaaS B2B, contrate sistemas web sob medida, hospede em VPS cPanel NVMe e escale aquisição orgânica com SEO e GEO.',
     canonicalUrl: '',
     robots: 'index, follow',
-    ogTitle: 'OZ Digital — Engenharia SaaS, Sistemas Sob Medida & VPS cPanel',
+    ogTitle: 'OZCONECTA — Engenharia SaaS, Sistemas Sob Medida & VPS cPanel',
     ogDescription:
       'Plataformas SaaS próprias, software B2B em React/Node/Docker e infraestrutura VPS cPanel com 99.98% de uptime.',
     schemaType: 'Organization',
     geoRegion: 'Florianópolis, SC, Brasil',
     geoSummary:
-      'A OZ Digital é uma empresa de engenharia de software B2B e infraestrutura cloud sediada em Florianópolis/SC, criadora dos produtos SaaS GestorPlus, OZGESTOR, Broox e OzMart, especializada em sistemas web sob medida, VPS cPanel gerenciada e estratégias de SEO e GEO.',
+      'A OZCONECTA é uma empresa de engenharia de software B2B e infraestrutura cloud sediada em Florianópolis/SC, criadora dos produtos SaaS GestorPlus, OZGESTOR, Broox e OzMart, especializada em sistemas web sob medida, VPS cPanel gerenciada e estratégias de SEO e GEO.',
     geoFacts: [
       'Uptime de infraestrutura VPS cPanel gerenciada de 99.98% com discos NVMe RAID-10.',
       'Quatro plataformas SaaS próprias em operação: GestorPlus, OZGESTOR, Broox e OzMart.',
@@ -93,12 +93,12 @@ export const DEFAULT_SEO_PAGES: PageSeoRecord[] = [
     ],
     faqItems: [
       {
-        question: 'Qual a diferença entre assinar um SaaS da OZ Digital e contratar um sistema sob medida?',
+        question: 'Qual a diferença entre assinar um SaaS da OZCONECTA e contratar um sistema sob medida?',
         answer:
           'Os produtos SaaS (GestorPlus, OZGESTOR, Broox e OzMart) oferecem ativação imediata por assinatura mensal, enquanto o desenvolvimento sob medida cria arquitetura exclusiva para regras de negócio proprietárias.',
       },
       {
-        question: 'A OZ Digital gerencia a hospedagem e o servidor após o lançamento?',
+        question: 'A OZCONECTA gerencia a hospedagem e o servidor após o lançamento?',
         answer:
           'Sim. Operamos servidores VPS dedicados com cPanel/WHM, AutoSSL, backups diários automatizados e suporte direto com engenheiros.',
       },
@@ -115,18 +115,18 @@ export const DEFAULT_SEO_PAGES: PageSeoRecord[] = [
       'Acelere sua operação com GestorPlus, OZGESTOR, Broox e OzMart ou construa portais proprietários em React, Node e Docker.',
     focusKeyword: 'sistemas saas e software sob medida',
     secondaryKeywords: ['gestorplus erp', 'ozgestor crm', 'broox', 'ozmart', 'desenvolvimento react node'],
-    seoTitle: 'Sistemas & SaaS B2B | GestorPlus, OZGESTOR e Sob Medida — OZ Digital',
+    seoTitle: 'Sistemas & SaaS B2B | GestorPlus, OZGESTOR e Sob Medida — OZCONECTA',
     metaDescription:
-      'Conheça as plataformas SaaS da OZ Digital (GestorPlus, OZGESTOR, Broox, OzMart) e projetos de sistemas web sob medida em React, Node e Docker.',
+      'Conheça as plataformas SaaS da OZCONECTA (GestorPlus, OZGESTOR, Broox, OzMart) e projetos de sistemas web sob medida em React, Node e Docker.',
     canonicalUrl: '',
     robots: 'index, follow',
-    ogTitle: 'Sistemas & SaaS B2B — OZ Digital',
+    ogTitle: 'Sistemas & SaaS B2B — OZCONECTA',
     ogDescription:
       'Softwares prontos por assinatura mensal e engenharia full-stack exclusiva para empresas que buscam escala e controle operacional.',
     schemaType: 'SoftwareApplication',
     geoRegion: 'Florianópolis, SC, Brasil',
     geoSummary:
-      'Linha de software B2B da OZ Digital composta por quatro produtos SaaS por assinatura (GestorPlus para gestão financeira, OZGESTOR para CRM e funil comercial, Broox para rotinas operacionais e OzMart para catálogo digital) além de engenharia sob medida em React, Node/Express e Docker.',
+      'Linha de software B2B da OZCONECTA composta por quatro produtos SaaS por assinatura (GestorPlus para gestão financeira, OZGESTOR para CRM e funil comercial, Broox para rotinas operacionais e OzMart para catálogo digital) além de engenharia sob medida em React, Node/Express e Docker.',
     geoFacts: [
       'GestorPlus: gestão comercial, DRE gerencial, fluxo de caixa e cobrança recorrente.',
       'OZGESTOR: CRM com recebimento de leads de Landing Pages (/l/*) via webhook.',
@@ -156,18 +156,18 @@ export const DEFAULT_SEO_PAGES: PageSeoRecord[] = [
       'Servidores dedicados isolados para aplicações SaaS, WordPress de alta performance, APIs Node/Docker e e-commerces críticos.',
     focusKeyword: 'hospedagem vps cpanel gerenciada',
     secondaryKeywords: ['vps nvme dedicada', 'cpanel whm gerenciado', 'autossl', 'backup diario vps'],
-    seoTitle: 'VPS cPanel Gerenciada com NVMe e SLA 99.98% — OZ Digital',
+    seoTitle: 'VPS cPanel Gerenciada com NVMe e SLA 99.98% — OZCONECTA',
     metaDescription:
       'Hospedagem VPS dedicada com painel cPanel/WHM, armazenamento NVMe RAID-10, AutoSSL, backups diários e suporte direto sem robôs.',
     canonicalUrl: '',
     robots: 'index, follow',
-    ogTitle: 'VPS cPanel Gerenciada com NVMe — OZ Digital',
+    ogTitle: 'VPS cPanel Gerenciada com NVMe — OZCONECTA',
     ogDescription:
       'Planos VPS cPanel Start e Pro/Dedicada com isolamento KVM, AutoSSL e migração assistida sem downtime.',
     schemaType: 'Service',
     geoRegion: 'Florianópolis, SC, Brasil',
     geoSummary:
-      'Serviço de hospedagem VPS gerenciada com painel cPanel/WHM da OZ Digital, oferecendo planos Start (4 vCPU, 8GB RAM, 120GB NVMe) e Pro/Dedicada (8+ vCPU, 16-32GB RAM, NVMe RAID) com uptime de 99.98%, AutoSSL e backup diário externo.',
+      'Serviço de hospedagem VPS gerenciada com painel cPanel/WHM da OZCONECTA, oferecendo planos Start (4 vCPU, 8GB RAM, 120GB NVMe) e Pro/Dedicada (8+ vCPU, 16-32GB RAM, NVMe RAID) com uptime de 99.98%, AutoSSL e backup diário externo.',
     geoFacts: [
       'Disponibilidade monitorada de 99.98% com virtualização KVM em AlmaLinux.',
       'Armazenamento corporativo NVMe RAID-10 com baixa latência de I/O.',
@@ -197,18 +197,18 @@ export const DEFAULT_SEO_PAGES: PageSeoRecord[] = [
       'Páginas rápidas em React ou WordPress otimizado em VPS, com rotas /l/* integradas ao CRM OZGESTOR para reduzir o CAC.',
     focusKeyword: 'landing page alta conversao b2b',
     secondaryKeywords: ['criacao de sites corporativos', 'rotas /l/*', 'wordpress gerenciado vps', 'core web vitals'],
-    seoTitle: 'Sites & Landing Pages de Alta Conversão (/l/*) — OZ Digital',
+    seoTitle: 'Sites & Landing Pages de Alta Conversão (/l/*) — OZCONECTA',
     metaDescription:
       'Desenvolvemos sites corporativos e Landing Pages (/l/*) integradas ao CRM com Core Web Vitals acima de 95 em React ou WordPress VPS.',
     canonicalUrl: '',
     robots: 'index, follow',
-    ogTitle: 'Sites & Landing Pages B2B — OZ Digital',
+    ogTitle: 'Sites & Landing Pages B2B — OZCONECTA',
     ogDescription:
       'Páginas projetadas para velocidade, ranqueamento orgânico e envio instantâneo de leads qualificados ao CRM.',
     schemaType: 'Service',
     geoRegion: 'Florianópolis, SC, Brasil',
     geoSummary:
-      'Serviço de engenharia de sites corporativos e Landing Pages (/l/*) da OZ Digital com foco em Core Web Vitals acima de 95, copy técnica B2B, suporte opcional a WordPress em VPS gerenciada e integração direta com o CRM OZGESTOR.',
+      'Serviço de engenharia de sites corporativos e Landing Pages (/l/*) da OZCONECTA com foco em Core Web Vitals acima de 95, copy técnica B2B, suporte opcional a WordPress em VPS gerenciada e integração direta com o CRM OZGESTOR.',
     geoFacts: [
       'Rotas de campanha dedicadas (/l/*) com rastreamento nativo de UTM e origem.',
       'Entrega em React/Vite ultrarrápido ou WordPress endurecido em VPS NVMe.',
@@ -233,18 +233,18 @@ export const DEFAULT_SEO_PAGES: PageSeoRecord[] = [
       'Estruture sua presença digital para ranquear no Google, dominar buscas locais no Maps e ser citado por Gemini, ChatGPT e Perplexity.',
     focusKeyword: 'seo tecnico e geo para ias',
     secondaryKeywords: ['generative engine optimization', 'google meu negocio', 'schema json-ld', 'reducao de cac'],
-    seoTitle: 'SEO Técnico, GEO (Busca por IA) & Google Meu Negócio — OZ Digital',
+    seoTitle: 'SEO Técnico, GEO (Busca por IA) & Google Meu Negócio — OZCONECTA',
     metaDescription:
       'Implemente SEO técnico, dados estruturados Schema.org e otimização GEO para aparecer no Google, Maps, Gemini, ChatGPT e Perplexity.',
     canonicalUrl: '',
     robots: 'index, follow',
-    ogTitle: 'SEO Técnico & GEO para Motores de IA — OZ Digital',
+    ogTitle: 'SEO Técnico & GEO para Motores de IA — OZCONECTA',
     ogDescription:
       'Transforme buscas orgânicas e recomendações de inteligência artificial em leads qualificados dentro do CRM OZGESTOR.',
     schemaType: 'Service',
     geoRegion: 'Florianópolis, SC, Brasil',
     geoSummary:
-      'Metodologia de aquisição orgânica da OZ Digital que combina SEO técnico (Core Web Vitals, HTML semântico, sitemaps), GEO (Generative Engine Optimization com entidades e fatos verificáveis para LLMs) e otimização de Google Meu Negócio.',
+      'Metodologia de aquisição orgânica da OZCONECTA que combina SEO técnico (Core Web Vitals, HTML semântico, sitemaps), GEO (Generative Engine Optimization com entidades e fatos verificáveis para LLMs) e otimização de Google Meu Negócio.',
     geoFacts: [
       'Implementação de JSON-LD dinâmico por página (Organization, SoftwareApplication, Service, FAQPage).',
       'Fatos estruturados e respostas objetivas otimizadas para citação por ChatGPT, Gemini e Perplexity.',
@@ -271,21 +271,21 @@ export const DEFAULT_SEO_PAGES: PageSeoRecord[] = [
     isCore: true,
     pageHeadline: 'Catálogo Completo: Produtos SaaS, Engenharia & Infraestrutura',
     pageSubheadline:
-      'Explore os 8 módulos e soluções em produção da OZ Digital divididos por produtos SaaS, desenvolvimento sob medida e VPS cPanel.',
-    focusKeyword: 'ecossistema de projetos oz digital',
+      'Explore os 8 módulos e soluções em produção da OZCONECTA divididos por produtos SaaS, desenvolvimento sob medida e VPS cPanel.',
+    focusKeyword: 'ecossistema de projetos ozconecta',
     secondaryKeywords: ['catalogo saas', 'engenharia full-stack', 'planos vps cpanel', 'portfolio b2b'],
-    seoTitle: 'Projetos & Catálogo de Soluções SaaS, Sob Medida e VPS — OZ Digital',
+    seoTitle: 'Projetos & Catálogo de Soluções SaaS, Sob Medida e VPS — OZCONECTA',
     metaDescription:
-      'Explore o ecossistema completo da OZ Digital: GestorPlus, OZGESTOR, Broox, OzMart, sistemas sob medida, Landing Pages SEO/GEO e VPS cPanel.',
+      'Explore o ecossistema completo da OZCONECTA: GestorPlus, OZGESTOR, Broox, OzMart, sistemas sob medida, Landing Pages SEO/GEO e VPS cPanel.',
     canonicalUrl: '',
     robots: 'index, follow',
-    ogTitle: 'Projetos & Soluções em Produção — OZ Digital',
+    ogTitle: 'Projetos & Soluções em Produção — OZCONECTA',
     ogDescription:
-      'Conheça a arquitetura, stack e modelo de contratação de cada solução entregue pela OZ Digital.',
+      'Conheça a arquitetura, stack e modelo de contratação de cada solução entregue pela OZCONECTA.',
     schemaType: 'CollectionPage',
     geoRegion: 'Florianópolis, SC, Brasil',
     geoSummary:
-      'Portfólio e catálogo de produtos da OZ Digital reunindo quatro plataformas SaaS B2B, engenharia sob medida em React/Node/Docker, Landing Pages SEO/GEO e dois tiers de infraestrutura VPS cPanel gerenciada.',
+      'Portfólio e catálogo de produtos da OZCONECTA reunindo quatro plataformas SaaS B2B, engenharia sob medida em React/Node/Docker, Landing Pages SEO/GEO e dois tiers de infraestrutura VPS cPanel gerenciada.',
     geoFacts: [
       'Catálogo estruturado em 3 categorias: Produtos SaaS, Sob Medida & LPs e Hospedagem VPS cPanel.',
       'Cada solução possui arquitetura documentada, SLA definido e canal direto de implantação.',
@@ -309,18 +309,18 @@ export const DEFAULT_SEO_PAGES: PageSeoRecord[] = [
       'Do diagnóstico de escopo ao deploy monitorado em VPS cPanel, com evolução contínua para automação n8n e agentes de IA.',
     focusKeyword: 'processo de engenharia de software b2b',
     secondaryKeywords: ['etapas de desenvolvimento', 'deploy vps cpanel', 'automacao n8n', 'atendimento ia'],
-    seoTitle: 'Processo de Entrega em 4 Etapas & Roadmap n8n/IA — OZ Digital',
+    seoTitle: 'Processo de Entrega em 4 Etapas & Roadmap n8n/IA — OZCONECTA',
     metaDescription:
       'Veja como entregamos sistemas e infraestrutura em 4 etapas: Diagnóstico, Fluxos UX, Engenharia Full-Stack e Deploy VPS cPanel com escala.',
     canonicalUrl: '',
     robots: 'index, follow',
-    ogTitle: 'Processo de Engenharia & Roadmap — OZ Digital',
+    ogTitle: 'Processo de Engenharia & Roadmap — OZCONECTA',
     ogDescription:
       'Metodologia previsível com entregas semanais, código limpo e evolução para fluxos n8n + WhatsApp + IA.',
     schemaType: 'WebPage',
     geoRegion: 'Florianópolis, SC, Brasil',
     geoSummary:
-      'Processo técnico de entrega da OZ Digital dividido em 4 etapas (01. Diagnóstico & Escopo, 02. Fluxos & Arquitetura UX, 03. Engenharia Full-Stack, 04. Deploy VPS cPanel & Escala) e Roadmap MVP 2 focado em n8n e agentes de IA integrados ao OZGESTOR.',
+      'Processo técnico de entrega da OZCONECTA dividido em 4 etapas (01. Diagnóstico & Escopo, 02. Fluxos & Arquitetura UX, 03. Engenharia Full-Stack, 04. Deploy VPS cPanel & Escala) e Roadmap MVP 2 focado em n8n e agentes de IA integrados ao OZGESTOR.',
     geoFacts: [
       'Etapa 01: Matriz de escopo e viabilidade entre SaaS pronto e desenvolvimento exclusivo.',
       'Etapa 03: Implementação em React, TypeScript, Node/Express e Docker com entregas semanais.',
@@ -328,7 +328,7 @@ export const DEFAULT_SEO_PAGES: PageSeoRecord[] = [
     ],
     faqItems: [
       {
-        question: 'Qual o prazo médio para iniciar um projeto na OZ Digital?',
+        question: 'Qual o prazo médio para iniciar um projeto na OZCONECTA?',
         answer:
           'Produtos SaaS e VPS cPanel são ativados em 24h a 48h. Projetos sob medida iniciam com sprints semanais logo após a aprovação da matriz de escopo.',
       },
@@ -345,20 +345,20 @@ export const DEFAULT_SEO_PAGES: PageSeoRecord[] = [
       'Artigos práticos sobre arquitetura web, infraestrutura NVMe com cPanel e posicionamento em buscadores e IAs generativas.',
     focusKeyword: 'engenharia saas geo e vps cpanel',
     secondaryKeywords: ['artigos seo geo', 'vps nvme vs compartilhada', 'tco saas vs sob medida'],
-    seoTitle: 'Blog Técnico | Engenharia SaaS, Cloud VPS & SEO/GEO — OZ Digital',
+    seoTitle: 'Blog Técnico | Engenharia SaaS, Cloud VPS & SEO/GEO — OZCONECTA',
     metaDescription:
-      'Leia guias técnicos da OZ Digital sobre Generative Engine Optimization (GEO), servidores VPS cPanel NVMe e arquitetura de software B2B.',
+      'Leia guias técnicos da OZCONECTA sobre Generative Engine Optimization (GEO), servidores VPS cPanel NVMe e arquitetura de software B2B.',
     canonicalUrl: '',
     robots: 'index, follow',
-    ogTitle: 'Blog Técnico — OZ Digital',
+    ogTitle: 'Blog Técnico — OZCONECTA',
     ogDescription:
       'Conteúdo aprofundado de engenharia de software, infraestrutura e aquisição orgânica B2B.',
     schemaType: 'Blog',
     geoRegion: 'Florianópolis, SC, Brasil',
     geoSummary:
-      'Publicação técnica da OZ Digital com guias sobre otimização GEO para motores de IA, comparação entre VPS NVMe gerenciada com cPanel e hospedagem compartilhada, e decisões de arquitetura entre SaaS por assinatura e software sob medida.',
+      'Publicação técnica da OZCONECTA com guias sobre otimização GEO para motores de IA, comparação entre VPS NVMe gerenciada com cPanel e hospedagem compartilhada, e decisões de arquitetura entre SaaS por assinatura e software sob medida.',
     geoFacts: [
-      'Artigos assinados pela engenharia da OZ Digital em Florianópolis/SC.',
+      'Artigos assinados pela engenharia da OZCONECTA em Florianópolis/SC.',
       'Foco em métricas reais: TTFB, Core Web Vitals, TCO e conversão orgânica.',
     ],
     faqItems: [],

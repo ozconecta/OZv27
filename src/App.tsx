@@ -78,7 +78,7 @@ export default function App() {
 
   useEffect(() => {
     if (currentSlug === '/admin-seo') {
-      document.title = 'Painel SEO & GEO Estilo Yoast — OZ Digital';
+      document.title = 'Painel SEO & GEO Estilo Yoast — OZCONECTA';
       return;
     }
     syncHeadMetadata(activePage);

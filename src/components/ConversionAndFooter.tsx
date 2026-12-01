@@ -15,7 +15,7 @@ export const ConversionAndFooter: React.FC<ConversionAndFooterProps> = ({
   onNavigatePage,
 }) => {
   const whatsappDirect = buildWhatsAppUrl(
-    'Olá OZ Digital! Vim pelo site e gostaria de falar com o suporte técnico / comercial.'
+    'Olá OZCONECTA! Vim pelo site e gostaria de falar com o suporte técnico / comercial.'
   );
 
   const handleAnchorRoute = (e: React.MouseEvent<HTMLAnchorElement>, slug: string) => {
@@ -95,7 +95,7 @@ export const ConversionAndFooter: React.FC<ConversionAndFooterProps> = ({
               >
                 <OzGeometricLogo className="w-7 h-7 shrink-0" />
                 <span className="font-display font-extrabold tracking-tight text-lg text-white">
-                  OZ DIGITAL
+                  OZCONECTA
                 </span>
               </a>
               <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
@@ -230,11 +230,11 @@ export const ConversionAndFooter: React.FC<ConversionAndFooterProps> = ({
                 </li>
                 <li>
                   <a
-                    href="mailto:contato@ozdigital.com.br"
+                    href="mailto:contato@ozconecta.com.br"
                     className="inline-flex items-center gap-2 hover:text-white transition-colors"
                   >
                     <Mail className="w-4 h-4 text-zinc-500 shrink-0" aria-hidden="true" />
-                    <span>contato@ozdigital.com.br</span>
+                    <span>contato@ozconecta.com.br</span>
                   </a>
                 </li>
               </ul>
@@ -242,7 +242,7 @@ export const ConversionAndFooter: React.FC<ConversionAndFooterProps> = ({
           </div>
 
           <div className="mt-12 pt-6 border-t border-[#27272A] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-zinc-500">
-            <p>© {new Date().getFullYear()} OZ Digital. Todos os direitos reservados.</p>
+            <p>© {new Date().getFullYear()} OZCONECTA. Todos os direitos reservados.</p>
             <p className="font-mono">Florianópolis, Santa Catarina · Engenharia SaaS &amp; Cloud</p>
           </div>
         </div>

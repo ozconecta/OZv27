@@ -1,6 +1,6 @@
-# OZ Digital — Engenharia SaaS, Sistemas Sob Medida, VPS cPanel & SEO/GEO
+# OZCONECTA — Engenharia SaaS, Sistemas Sob Medida, VPS cPanel & SEO/GEO
 
-Plataforma web B2B full-stack da **OZ Digital**, projetada para unir apresentação comercial de alta conversão, páginas dedicadas otimizadas para **SEO tradicional** e **GEO (Generative Engine Optimization)**, captura de leads integrada e um **CMS Backend com editor estilo Yoast** para gerenciamento completo de metadados, Schema.org e rotas `/l/*`.
+Plataforma web B2B full-stack da **OZCONECTA**, projetada para unir apresentação comercial de alta conversão, páginas dedicadas otimizadas para **SEO tradicional** e **GEO (Generative Engine Optimization)**, captura de leads integrada e um **CMS Backend com editor estilo Yoast** para gerenciamento completo de metadados, Schema.org e rotas `/l/*`.
 
 ---
 
@@ -13,7 +13,7 @@ Plataforma web B2B full-stack da **OZ Digital**, projetada para unir apresentaç
 5. [Painel SEO & GEO Estilo Yoast (`/admin-seo`)](#5-painel-seo--geo-estilo-yoast-admin-seo)
 6. [Endpoints da API Backend](#6-endpoints-da-api-backend)
 7. [Configuração e Execução Local](#7-configuração-e-execução-local)
-8. [Roadmap MVP 2 — OZ Digital (Automação n8n, IA & Limpeza de Legado)](#8-roadmap-mvp-2--oz-digital-automação-n8n-ia--limpeza-de-legado)
+8. [Roadmap MVP 2 — OZCONECTA (Automação n8n, IA & Limpeza de Legado)](#8-roadmap-mvp-2--ozconecta-automação-n8n-ia--limpeza-de-legado)
 
 ---
 
@@ -67,7 +67,7 @@ A aplicação segue uma estética técnica minimalista com alternância de faixa
     ├── utils/
     │   └── seoClient.ts              # Sincronização dinâmica do <head> e analisador estilo Yoast SEO & GEO
     └── components/
-        ├── Navbar.tsx                # Header fixo com logo geométrica OZ DIGITAL e links por página
+        ├── Navbar.tsx                # Header fixo com logo geométrica OZCONECTA e links por página
         ├── HeroCarousel.tsx          # Carrossel interativo dos 3 pilares com previews visuais
         ├── DiagnosticBarAndMetrics.tsx # Barra flutuante de diagnóstico e coluna vertical de métricas
         ├── EcosystemCatalog.tsx      # Catálogo 4x2 com filtros por aba e mini-previews
@@ -175,9 +175,9 @@ NODE_ENV=production npm run start
 
 ---
 
-## 8. Roadmap MVP 2 — OZ Digital (Automação n8n, IA & Limpeza de Legado)
+## 8. Roadmap MVP 2 — OZCONECTA (Automação n8n, IA & Limpeza de Legado)
 
-Para a **MVP 2 da OZ Digital**, ficaram planejadas as frentes ligadas à ativação comercial da automação, inteligência artificial e limpeza final do legado:
+Para a **MVP 2 da OZCONECTA**, ficaram planejadas as frentes ligadas à ativação comercial da automação, inteligência artificial e limpeza final do legado:
 
 ### 8.1 Evolução do Consultor Virtual para Agente de IA no n8n
 - Substituir o fluxo estruturado de 4 etapas (usado na MVP 1 via `/api/consultor/chat` e no componente `VirtualConsultantWidget`) por um **agente conversacional completo com IA** dentro do workflow `oz-consultor-workflow.json`.
@@ -185,7 +185,7 @@ Para a **MVP 2 da OZ Digital**, ficaram planejadas as frentes ligadas à ativaç
 
 ### 8.2 Lançamento Comercial do Pilar 3 (Automação n8n & Atendimento IA)
 - Ativar oficialmente a venda de instalação de atendimento por IA e fluxos sob demanda no **n8n** (integrações entre WhatsApp, CRM e sistemas) como oferta principal de serviço.
-- Estruturar os planos comerciais no **ProposalsManager** e no simulador de orçamento (incluindo setup de fluxos e/ou instâncias dedicadas de n8n hospedadas na VPS da OZ Digital com recorrência mensal).
+- Estruturar os planos comerciais no **ProposalsManager** e no simulador de orçamento (incluindo setup de fluxos e/ou instâncias dedicadas de n8n hospedadas na VPS da OZCONECTA com recorrência mensal).
 
 ### 8.3 Criação de Landing Pages Específicas para IA e Automação
 - Desenvolver novas LPs de captura (`/l/*`) focadas exclusivamente em **Agentes de Atendimento IA** e **Automação de Processos com n8n** para alimentar o funil comercial.

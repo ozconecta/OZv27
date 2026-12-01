@@ -76,7 +76,7 @@ export function syncHeadMetadata(page: PageSeoRecord): void {
       knowsAbout: page.geoFacts,
       provider: {
         '@type': 'Organization',
-        name: 'OZ Digital',
+        name: 'OZCONECTA',
         url: origin,
         telephone: '+55-48-99198-4678',
       },

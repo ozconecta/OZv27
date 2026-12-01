@@ -124,7 +124,7 @@ export const DiagnosticModal: React.FC<DiagnosticModalProps> = ({
   };
 
   const whatsappSummaryHref = buildWhatsAppUrl(
-    `Olá OZ Digital! Realizei o diagnóstico no site:\n- Nome: ${name || 'Não informado'}\n- Empresa: ${company || 'Não informada'}\n- Objetivo: ${objective}\n- Momento: ${timing}\n- E-mail: ${email || '-'}\n- Observações: ${notes || 'Sem observações adicionais'}`
+    `Olá OZCONECTA! Realizei o diagnóstico no site:\n- Nome: ${name || 'Não informado'}\n- Empresa: ${company || 'Não informada'}\n- Objetivo: ${objective}\n- Momento: ${timing}\n- E-mail: ${email || '-'}\n- Observações: ${notes || 'Sem observações adicionais'}`
   );
 
   return (

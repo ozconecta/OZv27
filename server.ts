@@ -64,7 +64,7 @@ function buildJsonLd(page: PageSeoRecord, origin: string): Record<string, unknow
     areaServed: page.geoRegion || 'Brasil',
     provider: {
       '@type': 'Organization',
-      name: 'OZ Digital',
+      name: 'OZCONECTA',
       url: origin,
       telephone: '+55-48-99198-4678',
       address: {
@@ -116,15 +116,15 @@ function injectSeoMetaIntoHtml(html: string, req: Request): string {
           slug: '/admin-seo',
           navLabel: 'Painel SEO & GEO',
           isCore: true,
-          pageHeadline: 'Painel SEO & GEO — OZ Digital',
+          pageHeadline: 'Painel SEO & GEO — OZCONECTA',
           pageSubheadline: 'Gerenciador de metadados SEO e GEO.',
           focusKeyword: 'painel seo geo',
           secondaryKeywords: [],
-          seoTitle: 'Painel SEO & GEO Estilo Yoast — OZ Digital',
-          metaDescription: 'Gerenciamento interno de metadados SEO, OpenGraph, Schema.org e GEO da OZ Digital.',
+          seoTitle: 'Painel SEO & GEO Estilo Yoast — OZCONECTA',
+          metaDescription: 'Gerenciamento interno de metadados SEO, OpenGraph, Schema.org e GEO da OZCONECTA.',
           canonicalUrl: '',
           robots: 'noindex, nofollow' as RobotsDirective,
-          ogTitle: 'Painel SEO & GEO — OZ Digital',
+          ogTitle: 'Painel SEO & GEO — OZCONECTA',
           ogDescription: 'Gerenciamento interno de SEO & GEO.',
           schemaType: 'WebPage' as SchemaTypeOption,
           geoRegion: 'Florianópolis, SC, Brasil',
@@ -309,7 +309,7 @@ async function startServer(): Promise<void> {
 
   // Public API Routes
   app.get('/api/health', (_req, res) => {
-    res.json({ ok: true, service: 'oz-digital-cms' });
+    res.json({ ok: true, service: 'ozconecta-cms' });
   });
 
   app.get('/api/pages', (_req, res) => {
@@ -583,7 +583,7 @@ async function startServer(): Promise<void> {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`OZ Digital server running on http://0.0.0.0:${PORT}`);
+    console.log(`OZCONECTA server running on http://0.0.0.0:${PORT}`);
   });
 }
 

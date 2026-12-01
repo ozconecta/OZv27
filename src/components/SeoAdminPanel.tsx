@@ -201,7 +201,7 @@ export const SeoAdminPanel: React.FC<SeoAdminPanelProps> = ({
     setSaving(true);
     setSaveMessage(null);
     try {
-      const titleToUse = newPageTitle.trim() || `Nova Página ${newPageSlug} — OZ Digital`;
+      const titleToUse = newPageTitle.trim() || `Nova Página ${newPageSlug} — OZCONECTA`;
       const res = await fetch('/api/admin/pages', {
         method: 'POST',
         headers: {
@@ -213,15 +213,15 @@ export const SeoAdminPanel: React.FC<SeoAdminPanelProps> = ({
           navLabel: newPageTitle.trim() || newPageSlug,
           seoTitle: titleToUse,
           metaDescription:
-            'Página dedicada da OZ Digital otimizada para SEO técnico, busca local e motores de IA (GEO).',
+            'Página dedicada da OZCONECTA otimizada para SEO técnico, busca local e motores de IA (GEO).',
           pageHeadline: titleToUse,
           pageSubheadline: 'Soluções B2B em Engenharia SaaS, Sistemas Sob Medida e VPS cPanel.',
-          focusKeyword: 'oz digital',
+          focusKeyword: 'ozconecta',
           schemaType: 'WebPage',
           robots: 'index, follow',
           geoRegion: 'Florianópolis, SC, Brasil',
           geoSummary:
-            'Página de solução ou campanha (/l/*) da OZ Digital integrada ao CRM OZGESTOR para captação B2B.',
+            'Página de solução ou campanha (/l/*) da OZCONECTA integrada ao CRM OZGESTOR para captação B2B.',
           geoFacts: ['Integração nativa com CRM OZGESTOR', 'Hospedada em VPS cPanel NVMe'],
           faqItems: [],
         }),
@@ -649,7 +649,7 @@ export const SeoAdminPanel: React.FC<SeoAdminPanelProps> = ({
                     <div className="flex items-center gap-2 text-xs text-slate-600">
                       <Globe className="w-3.5 h-3.5 text-slate-500" aria-hidden="true" />
                       <span className="truncate font-mono">
-                        {typeof window !== 'undefined' ? window.location.origin : 'https://ozdigital.com.br'}
+                        {typeof window !== 'undefined' ? window.location.origin : 'https://ozconecta.com.br'}
                         {draft.slug}
                       </span>
                     </div>
@@ -846,7 +846,7 @@ export const SeoAdminPanel: React.FC<SeoAdminPanelProps> = ({
                             rows={3}
                             value={draft.geoSummary}
                             onChange={(e) => setDraft({ ...draft, geoSummary: e.target.value })}
-                            placeholder="Descreva em linguagem factual direta quem é a OZ Digital, o que entrega nesta página e seus diferenciais verificáveis."
+                            placeholder="Descreva em linguagem factual direta quem é a OZCONECTA, o que entrega nesta página e seus diferenciais verificáveis."
                             className="w-full bg-[#F8FAFC] border border-[#E2E8F0] rounded-md px-3 py-2 text-sm resize-none"
                           />
                         </div>
@@ -1002,7 +1002,7 @@ export const SeoAdminPanel: React.FC<SeoAdminPanelProps> = ({
                               type="text"
                               value={draft.canonicalUrl}
                               onChange={(e) => setDraft({ ...draft, canonicalUrl: e.target.value })}
-                              placeholder="https://ozdigital.com.br/..."
+                              placeholder="https://ozconecta.com.br/..."
                               className="w-full bg-[#F8FAFC] border border-[#E2E8F0] rounded-md px-3 py-2 text-sm font-mono"
                             />
                           </div>

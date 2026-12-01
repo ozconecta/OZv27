@@ -101,7 +101,7 @@ export const VirtualConsultantWidget: React.FC<VirtualConsultantWidgetProps> = (
   const getRecommendedArchitecture = () => {
     switch (selectedObjective) {
       case 'Assinar um SaaS':
-        return 'Plataforma SaaS OZ Digital em VPS NVMe dedicada com onboarding em 48h.';
+        return 'Plataforma SaaS OZCONECTA em VPS NVMe dedicada com onboarding em 48h.';
       case 'Site + Sistema Sob Medida':
         return 'Arquitetura full-stack em React + Node/Express containerizada com Docker.';
       case 'VPS cPanel Gerenciada':
@@ -112,7 +112,7 @@ export const VirtualConsultantWidget: React.FC<VirtualConsultantWidgetProps> = (
   };
 
   const whatsappSummaryUrl = buildWhatsAppUrl(
-    `Olá Consultor OZ Digital! Concluí o atendimento no site:\n- Nome: ${contactName}\n- Contato: ${contactChannel}\n- Objetivo: ${selectedObjective}\n- Escopo: ${selectedScope}`
+    `Olá Consultor OZCONECTA! Concluí o atendimento no site:\n- Nome: ${contactName}\n- Contato: ${contactChannel}\n- Objetivo: ${selectedObjective}\n- Escopo: ${selectedScope}`
   );
 
   return (
@@ -121,7 +121,7 @@ export const VirtualConsultantWidget: React.FC<VirtualConsultantWidgetProps> = (
         <div
           className="w-[calc(100vw-2rem)] sm:w-96 bg-[#09090B] text-[#F8FAFC] border border-[#27272A] rounded-xl shadow-2xl overflow-hidden flex flex-col"
           role="dialog"
-          aria-label="Consultor Virtual OZ Digital"
+          aria-label="Consultor Virtual OZCONECTA"
         >
           {/* Header */}
           <div className="bg-[#18181B] border-b border-[#27272A] px-4 py-3.5 flex items-center justify-between gap-3">
@@ -131,7 +131,7 @@ export const VirtualConsultantWidget: React.FC<VirtualConsultantWidgetProps> = (
               </div>
               <div>
                 <div className="font-display font-bold text-sm text-white leading-tight">
-                  Consultor Virtual OZ Digital
+                  Consultor Virtual OZCONECTA
                 </div>
                 <div className="text-[11px] font-mono text-zinc-400 tabular-nums">
                   Etapa 0{step} de 04
@@ -310,7 +310,7 @@ export const VirtualConsultantWidget: React.FC<VirtualConsultantWidgetProps> = (
         <button
           type="button"
           onClick={() => setIsOpen(true)}
-          aria-label="Abrir Consultor Virtual OZ Digital"
+          aria-label="Abrir Consultor Virtual OZCONECTA"
           className="inline-flex items-center gap-2.5 bg-[#09090B] hover:bg-[#18181B] text-[#F8FAFC] border border-[#F97316] shadow-xl px-4 py-3 rounded-lg transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]"
         >
           <span className="w-7 h-7 rounded-md bg-[#F97316] text-white flex items-center justify-center shrink-0">
