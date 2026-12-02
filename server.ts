@@ -571,7 +571,7 @@ async function startServer(): Promise<void> {
     });
     app.use(vite.middlewares);
 
-    app.use('/{*splat}', async (req, res, next) => {
+    app.use('/', async (req, res, next) => {
       if (req.path.startsWith('/api/')) {
         next();
         return;
@@ -588,7 +588,7 @@ async function startServer(): Promise<void> {
   } else {
     const distDir = path.resolve(process.cwd(), 'dist');
     app.use(express.static(distDir, { index: false }));
-    app.use('/{*splat}', (req, res, next) => {
+    app.use('/', (req, res, next) => {
       if (req.path.startsWith('/api/')) {
         next();
         return;
