@@ -170,8 +170,14 @@ npm run lint
 npm run build
 
 # Executar em modo produção
-NODE_ENV=production npm run start
+NODE_ENV=production bun run server.ts
 ```
+
+### Publicação com Docker / Portainer
+
+O projeto inclui um `Dockerfile` que instala as dependências pelo `bun.lock`, gera o build do Vite e inicia o Express na porta `3000`. No Portainer, publique essa porta somente em `127.0.0.1:3000` e monte um volume persistente em `/app/data`.
+
+Defina `NODE_ENV=production`, `APP_URL=https://www.oz.com.br`, `ADMIN_PASSCODE` e um `SESSION_SECRET` estável com pelo menos 16 caracteres. Não coloque segredos no repositório. O app não precisa de PostgreSQL: os dados do CMS e leads do backend ficam em `data/oz-cms.json`; autenticação e dados do CMS do navegador usam o projeto Firebase configurado em `firebase-applet-config.json`. Inclua `www.oz.com.br` nos domínios autorizados do Firebase Authentication.
 
 ---
 
