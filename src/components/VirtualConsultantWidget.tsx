@@ -8,6 +8,7 @@ import {
   X,
 } from 'lucide-react';
 import { DiagnosticObjective, WHATSAPP_DISPLAY, buildWhatsAppUrl } from '../data/ozData';
+import { createLeadSubmission } from '../services/cmsFirestore';
 
 interface VirtualConsultantWidgetProps {
   onApplyToDiagnosticModal?: (objective: DiagnosticObjective) => void;
@@ -77,20 +78,19 @@ export const VirtualConsultantWidget: React.FC<VirtualConsultantWidgetProps> = (
     setStep(4);
 
     const isEmail = contactChannel.includes('@');
-    void fetch('/api/leads', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        source: 'consultor-virtual',
-        name: contactName.trim(),
-        email: isEmail ? contactChannel.trim() : '',
-        whatsapp: isEmail ? '' : contactChannel.trim(),
-        objective: selectedObjective,
-        timing: 'Imediato',
-        notes: selectedScope,
-        pageSlug: typeof window !== 'undefined' ? window.location.pathname : '/',
-      }),
-    }).catch(() => {});
+    void createLeadSubmission({
+      source: 'consultor-virtual',
+      name: contactName.trim(),
+      company: '',
+      email: isEmail ? contactChannel.trim() : '',
+      whatsapp: isEmail ? '' : contactChannel.trim(),
+      objective: selectedObjective,
+      timing: 'Imediato',
+      notes: selectedScope,
+      pageSlug: typeof window !== 'undefined' ? window.location.pathname : '/',
+    }).catch((err) => {
+      console.error('Erro ao salvar atendimento consultor virtual:', err);
+    });
   };
 
   const handleReset = () => {

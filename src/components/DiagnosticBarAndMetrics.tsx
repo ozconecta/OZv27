@@ -1,13 +1,10 @@
 import React from 'react';
 import { ArrowRight, CheckCircle2, Clock, Layers } from 'lucide-react';
-import {
-  DiagnosticObjective,
-  DiagnosticTiming,
-  MVP1_PILLARS,
-  VERTICAL_METRICS,
-} from '../data/ozData';
+import { CmsHomeContent, DEFAULT_HOME_CONTENT } from '../../shared/seoTypes';
+import { DiagnosticObjective, DiagnosticTiming } from '../data/ozData';
 
 interface DiagnosticBarAndMetricsProps {
+  homeContent?: CmsHomeContent;
   objective: DiagnosticObjective;
   timing: DiagnosticTiming;
   onChangeObjective: (obj: DiagnosticObjective) => void;
@@ -25,12 +22,22 @@ const OBJECTIVES: DiagnosticObjective[] = [
 const TIMINGS: DiagnosticTiming[] = ['Imediato', 'Próximos 30 dias', 'Planejamento'];
 
 export const DiagnosticBarAndMetrics: React.FC<DiagnosticBarAndMetricsProps> = ({
+  homeContent = DEFAULT_HOME_CONTENT,
   objective,
   timing,
   onChangeObjective,
   onChangeTiming,
   onStartDiagnostic,
 }) => {
+  const verticalMetrics =
+    homeContent.verticalMetrics.length > 0
+      ? homeContent.verticalMetrics
+      : DEFAULT_HOME_CONTENT.verticalMetrics;
+  const pillars =
+    homeContent.mvp1Pillars.length > 0
+      ? homeContent.mvp1Pillars
+      : DEFAULT_HOME_CONTENT.mvp1Pillars;
+
   return (
     <section className="bg-white text-[#0F172A] pb-20 lg:pb-24 border-b border-[#E2E8F0]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -40,7 +47,7 @@ export const DiagnosticBarAndMetrics: React.FC<DiagnosticBarAndMetricsProps> = (
             <div className="space-y-4 flex-1">
               <div className="flex items-center justify-between gap-4">
                 <h2 className="font-display font-bold text-lg sm:text-xl text-[#0F172A]">
-                  O que você precisa resolver?
+                  {homeContent.diagnosticTitle}
                 </h2>
                 <span className="hidden sm:inline font-mono text-xs text-slate-500">
                   Simulador de escopo B2B
@@ -126,19 +133,19 @@ export const DiagnosticBarAndMetrics: React.FC<DiagnosticBarAndMetricsProps> = (
           <div className="lg:col-span-5 bg-[#18181B] text-[#F8FAFC] border border-[#F97316]/80 rounded-xl p-7 sm:p-8 flex flex-col justify-between">
             <div>
               <div className="font-mono text-xs text-[#F97316] tracking-wide mb-3">
-                ENGENHARIA & CONFIABILIDADE
+                {homeContent.verticalCardKicker}
               </div>
               <h3 className="font-display font-bold text-2xl sm:text-3xl text-[#F8FAFC] leading-tight text-balance">
-                Infraestrutura própria e código de produção sem atalhos.
+                {homeContent.verticalCardTitle}
               </h3>
               <p className="text-sm text-zinc-300 mt-3 leading-relaxed">
-                Cada sistema, site ou servidor entregue pela OZCONECTA opera com métricas monitoradas e foco em receita recorrente.
+                {homeContent.verticalCardSubtitle}
               </p>
             </div>
 
             <dl className="mt-8 divide-y divide-[#27272A] border-t border-[#27272A]">
-              {VERTICAL_METRICS.map((metric) => (
-                <div key={metric.label} className="py-4 first:pt-5 last:pb-0">
+              {verticalMetrics.map((metric, idx) => (
+                <div key={`${metric.label}-${idx}`} className="py-4 first:pt-5 last:pb-0">
                   <div className="flex items-baseline justify-between gap-4">
                     <dt className="text-sm font-medium text-zinc-200">{metric.label}</dt>
                     <dd className="font-display font-extrabold text-xl sm:text-2xl text-[#F97316] font-mono tabular-nums shrink-0">
@@ -151,21 +158,21 @@ export const DiagnosticBarAndMetrics: React.FC<DiagnosticBarAndMetricsProps> = (
             </dl>
           </div>
 
-          {/* Right Column: 3 MVP 1 Capability Pillars */}
+          {/* Right Column: MVP 1 Capability Pillars */}
           <div className="lg:col-span-7 flex flex-col justify-between gap-5">
             <div className="space-y-2">
               <div className="font-mono text-xs text-[#DC2626] tracking-wide">
-                ARQUITETURA DE ENTREGA MVP 1
+                {homeContent.pillarsKicker}
               </div>
               <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[#0F172A] tracking-tight text-balance">
-                Três frentes integradas para sustentar operação e aquisição B2B
+                {homeContent.pillarsTitle}
               </h2>
             </div>
 
             <div className="space-y-4">
-              {MVP1_PILLARS.map((pillar) => (
+              {pillars.map((pillar, idx) => (
                 <article
-                  key={pillar.number}
+                  key={`${pillar.number}-${idx}`}
                   className="bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#F97316]/60 rounded-xl p-5 sm:p-6 transition-colors"
                 >
                   <div className="flex items-start gap-4">

@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { MessageCircle, Menu, X } from 'lucide-react';
+import { PageSeoRecord } from '../../shared/seoTypes';
 import { WHATSAPP_DISPLAY, buildWhatsAppUrl } from '../data/ozData';
 
 interface NavbarProps {
   currentSlug: string;
+  navPages?: PageSeoRecord[];
   onNavigatePage: (slug: string) => void;
 }
 
@@ -31,7 +33,7 @@ export const OzGeometricLogo: React.FC<{ className?: string }> = ({ className = 
   </svg>
 );
 
-const NAV_LINKS: Array<{ label: string; slug: string }> = [
+const FALLBACK_NAV_LINKS: Array<{ label: string; slug: string }> = [
   { label: 'Sistemas & SaaS', slug: '/sistemas-saas' },
   { label: 'VPS cPanel', slug: '/vps-cpanel' },
   { label: 'Sites & LPs', slug: '/sites-lps' },
@@ -41,8 +43,19 @@ const NAV_LINKS: Array<{ label: string; slug: string }> = [
   { label: 'Blog', slug: '/blog' },
 ];
 
-export const Navbar: React.FC<NavbarProps> = ({ currentSlug, onNavigatePage }) => {
+export const Navbar: React.FC<NavbarProps> = ({
+  currentSlug,
+  navPages = [],
+  onNavigatePage,
+}) => {
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const dynamicLinks = navPages
+    .filter((p) => p.published && p.showInNav && p.slug !== '/')
+    .sort((a, b) => a.navOrder - b.navOrder)
+    .map((p) => ({ label: p.navLabel, slug: p.slug }));
+
+  const navLinks = dynamicLinks.length > 0 ? dynamicLinks : FALLBACK_NAV_LINKS;
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, slug: string) => {
     e.preventDefault();
@@ -70,8 +83,8 @@ export const Navbar: React.FC<NavbarProps> = ({ currentSlug, onNavigatePage }) =
         </a>
 
         {/* Zone 2: Desktop Navigation Links (Real Dedicated Page URLs) */}
-        <nav aria-label="Navegação principal" className="hidden xl:flex items-center gap-5">
-          {NAV_LINKS.map((item) => {
+        <nav aria-label="Navegação principal" className="hidden xl:flex items-center gap-5 overflow-x-auto">
+          {navLinks.map((item) => {
             const isActive = currentSlug === item.slug;
             return (
               <a
@@ -120,7 +133,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentSlug, onNavigatePage }) =
       {mobileOpen && (
         <div className="xl:hidden bg-[#09090B] border-b border-[#27272A] px-4 py-4">
           <nav aria-label="Menu mobile" className="grid grid-cols-2 sm:grid-cols-4 gap-2 max-w-7xl mx-auto">
-            {NAV_LINKS.map((item) => {
+            {navLinks.map((item) => {
               const isActive = currentSlug === item.slug;
               return (
                 <a

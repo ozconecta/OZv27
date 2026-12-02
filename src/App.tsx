@@ -4,12 +4,18 @@
  */
 
 import { useEffect, useState } from 'react';
-import { DEFAULT_SEO_PAGES, PageSeoRecord } from '../shared/seoTypes';
+import {
+  CmsHomeContent,
+  DEFAULT_HOME_CONTENT,
+  DEFAULT_SEO_PAGES,
+  PageSeoRecord,
+} from '../shared/seoTypes';
 import { AcquisitionAndProcess } from './components/AcquisitionAndProcess';
 import { ConversionAndFooter } from './components/ConversionAndFooter';
 import { DiagnosticBarAndMetrics } from './components/DiagnosticBarAndMetrics';
 import { DiagnosticModal } from './components/DiagnosticModal';
 import { EcosystemCatalog } from './components/EcosystemCatalog';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { HeroCarousel } from './components/HeroCarousel';
 import { Navbar } from './components/Navbar';
 import {
@@ -26,11 +32,17 @@ import { ProductDetailModal, RoadmapModal } from './components/SecondaryModals';
 import { SeoAdminPanel } from './components/SeoAdminPanel';
 import { VirtualConsultantWidget } from './components/VirtualConsultantWidget';
 import {
+  CATALOG_ITEMS,
   CatalogCategory,
   CatalogItem,
   DiagnosticObjective,
   DiagnosticTiming,
 } from './data/ozData';
+import {
+  subscribeCatalogItems,
+  subscribeHomeContent,
+  subscribePublishedPages,
+} from './services/cmsFirestore';
 import { normalizeClientSlug, syncHeadMetadata } from './utils/seoClient';
 
 export default function App() {
@@ -38,7 +50,8 @@ export default function App() {
     typeof window !== 'undefined' ? normalizeClientSlug(window.location.pathname) : '/'
   );
   const [pages, setPages] = useState<PageSeoRecord[]>(DEFAULT_SEO_PAGES);
-  const [adminToken, setAdminToken] = useState<string | null>(null);
+  const [homeContent, setHomeContent] = useState<CmsHomeContent>(DEFAULT_HOME_CONTENT);
+  const [catalogItems, setCatalogItems] = useState<CatalogItem[]>(CATALOG_ITEMS);
 
   const [catalogTab, setCatalogTab] = useState<CatalogCategory>('todos');
   const [diagnosticObjective, setDiagnosticObjective] =
@@ -49,16 +62,23 @@ export default function App() {
   const [selectedCatalogItem, setSelectedCatalogItem] = useState<CatalogItem | null>(null);
   const [isRoadmapOpen, setIsRoadmapOpen] = useState(false);
 
-  // Load SEO/GEO page records from Express backend
+  // Real-time Firestore CMS subscriptions
   useEffect(() => {
-    fetch('/api/pages')
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: { pages?: PageSeoRecord[] } | null) => {
-        if (data?.pages && Array.isArray(data.pages) && data.pages.length > 0) {
-          setPages(data.pages);
-        }
-      })
-      .catch(() => {});
+    const unsubPages = subscribePublishedPages((livePages) => {
+      setPages(livePages);
+    });
+    const unsubHome = subscribeHomeContent((liveHome) => {
+      setHomeContent(liveHome);
+    });
+    const unsubCatalog = subscribeCatalogItems((liveCatalog) => {
+      setCatalogItems(liveCatalog);
+    });
+
+    return () => {
+      unsubPages();
+      unsubHome();
+      unsubCatalog();
+    };
   }, []);
 
   // Listen to browser back/forward navigation
@@ -77,8 +97,8 @@ export default function App() {
     DEFAULT_SEO_PAGES[0];
 
   useEffect(() => {
-    if (currentSlug === '/admin-seo') {
-      document.title = 'Painel SEO & GEO Estilo Yoast — OZCONECTA';
+    if (currentSlug === '/admin-seo' || currentSlug === '/admin') {
+      document.title = 'Gerenciador CMS & SEO/GEO Estilo Yoast — OZCONECTA';
       return;
     }
     syncHeadMetadata(activePage);
@@ -101,22 +121,16 @@ export default function App() {
   };
 
   const renderRouteContent = () => {
-    if (currentSlug === '/admin-seo') {
-      return (
-        <SeoAdminPanel
-          pages={pages}
-          adminToken={adminToken}
-          onSetAdminToken={setAdminToken}
-          onPagesUpdated={(updatedPages) => setPages(updatedPages)}
-          onNavigatePage={navigateToPage}
-        />
-      );
+    if (currentSlug === '/admin-seo' || currentSlug === '/admin') {
+      return <SeoAdminPanel onNavigatePage={navigateToPage} />;
     }
 
     if (currentSlug === '/sistemas-saas') {
       return (
         <SistemasSaasPage
           page={activePage}
+          catalogItems={catalogItems}
+          homeContent={homeContent}
           onNavigate={navigateToPage}
           onOpenDiagnostic={handleOpenDiagnostic}
           onSelectCatalogItem={setSelectedCatalogItem}
@@ -128,6 +142,8 @@ export default function App() {
       return (
         <VpsCpanelPage
           page={activePage}
+          catalogItems={catalogItems}
+          homeContent={homeContent}
           onNavigate={navigateToPage}
           onOpenDiagnostic={handleOpenDiagnostic}
           onSelectCatalogItem={setSelectedCatalogItem}
@@ -139,6 +155,8 @@ export default function App() {
       return (
         <SitesLpsPage
           page={activePage}
+          catalogItems={catalogItems}
+          homeContent={homeContent}
           onNavigate={navigateToPage}
           onOpenDiagnostic={handleOpenDiagnostic}
           onSelectCatalogItem={setSelectedCatalogItem}
@@ -150,6 +168,8 @@ export default function App() {
       return (
         <SeoGeoPage
           page={activePage}
+          catalogItems={catalogItems}
+          homeContent={homeContent}
           onNavigate={navigateToPage}
           onOpenDiagnostic={handleOpenDiagnostic}
           onSelectCatalogItem={setSelectedCatalogItem}
@@ -161,6 +181,8 @@ export default function App() {
       return (
         <ProjetosPage
           page={activePage}
+          catalogItems={catalogItems}
+          homeContent={homeContent}
           onNavigate={navigateToPage}
           onOpenDiagnostic={handleOpenDiagnostic}
           onSelectCatalogItem={setSelectedCatalogItem}
@@ -172,6 +194,8 @@ export default function App() {
       return (
         <ProcessoPage
           page={activePage}
+          catalogItems={catalogItems}
+          homeContent={homeContent}
           onNavigate={navigateToPage}
           onOpenDiagnostic={handleOpenDiagnostic}
           onSelectCatalogItem={setSelectedCatalogItem}
@@ -183,6 +207,8 @@ export default function App() {
       return (
         <BlogPage
           page={activePage}
+          catalogItems={catalogItems}
+          homeContent={homeContent}
           onNavigate={navigateToPage}
           onOpenDiagnostic={handleOpenDiagnostic}
           onSelectCatalogItem={setSelectedCatalogItem}
@@ -194,6 +220,8 @@ export default function App() {
       return (
         <CustomLandingPage
           page={activePage}
+          catalogItems={catalogItems}
+          homeContent={homeContent}
           onNavigate={navigateToPage}
           onOpenDiagnostic={handleOpenDiagnostic}
           onSelectCatalogItem={setSelectedCatalogItem}
@@ -201,15 +229,19 @@ export default function App() {
       );
     }
 
-    // Default Home Page (/)
+    // Default Home Page (/) fully driven by Firestore cms_home & cms_catalog
     return (
       <>
         <HeroCarousel
+          slides={homeContent.heroSlides}
+          primaryCtaLabel={homeContent.heroPrimaryCta}
+          secondaryCtaLabel={homeContent.heroSecondaryCta}
           onExploreSolutions={() => navigateToPage('/projetos')}
           onSimulateProject={(preset) => handleOpenDiagnostic(preset)}
         />
 
         <DiagnosticBarAndMetrics
+          homeContent={homeContent}
           objective={diagnosticObjective}
           timing={diagnosticTiming}
           onChangeObjective={setDiagnosticObjective}
@@ -218,51 +250,63 @@ export default function App() {
         />
 
         <EcosystemCatalog
+          items={catalogItems}
+          kicker={homeContent.catalogKicker}
+          title={homeContent.catalogTitle}
+          subtitle={homeContent.catalogSubtitle}
           activeTab={catalogTab}
           onTabChange={setCatalogTab}
           onSelectItem={(item) => setSelectedCatalogItem(item)}
         />
 
-        <AcquisitionAndProcess />
+        <AcquisitionAndProcess homeContent={homeContent} />
       </>
     );
   };
 
   return (
-    <div className="min-h-screen bg-[#09090B] text-[#F8FAFC]">
-      <Navbar currentSlug={currentSlug} onNavigatePage={navigateToPage} />
+    <ErrorBoundary>
+      <div className="min-h-screen bg-[#09090B] text-[#F8FAFC]">
+        <Navbar
+          currentSlug={currentSlug}
+          navPages={pages}
+          onNavigatePage={navigateToPage}
+        />
 
-      <main>{renderRouteContent()}</main>
+        <main>{renderRouteContent()}</main>
 
-      <ConversionAndFooter
-        onRequestQuote={() => handleOpenDiagnostic('Site + Sistema Sob Medida')}
-        onOpenRoadmap={() => setIsRoadmapOpen(true)}
-        onNavigatePage={navigateToPage}
-      />
+        <ConversionAndFooter
+          homeContent={homeContent}
+          navPages={pages}
+          onRequestQuote={() => handleOpenDiagnostic('Site + Sistema Sob Medida')}
+          onOpenRoadmap={() => setIsRoadmapOpen(true)}
+          onNavigatePage={navigateToPage}
+        />
 
-      <VirtualConsultantWidget
-        onApplyToDiagnosticModal={(objective) => handleOpenDiagnostic(objective)}
-      />
+        <VirtualConsultantWidget
+          onApplyToDiagnosticModal={(objective) => handleOpenDiagnostic(objective)}
+        />
 
-      <DiagnosticModal
-        isOpen={isDiagnosticOpen}
-        objective={diagnosticObjective}
-        timing={diagnosticTiming}
-        onChangeObjective={setDiagnosticObjective}
-        onChangeTiming={setDiagnosticTiming}
-        onClose={() => setIsDiagnosticOpen(false)}
-      />
+        <DiagnosticModal
+          isOpen={isDiagnosticOpen}
+          objective={diagnosticObjective}
+          timing={diagnosticTiming}
+          onChangeObjective={setDiagnosticObjective}
+          onChangeTiming={setDiagnosticTiming}
+          onClose={() => setIsDiagnosticOpen(false)}
+        />
 
-      <ProductDetailModal
-        item={selectedCatalogItem}
-        onClose={() => setSelectedCatalogItem(null)}
-        onSimulateItem={(preset) => handleOpenDiagnostic(preset)}
-      />
+        <ProductDetailModal
+          item={selectedCatalogItem}
+          onClose={() => setSelectedCatalogItem(null)}
+          onSimulateItem={(preset) => handleOpenDiagnostic(preset)}
+        />
 
-      <RoadmapModal
-        isOpen={isRoadmapOpen}
-        onClose={() => setIsRoadmapOpen(false)}
-      />
-    </div>
+        <RoadmapModal
+          isOpen={isRoadmapOpen}
+          onClose={() => setIsRoadmapOpen(false)}
+        />
+      </div>
+    </ErrorBoundary>
   );
 }

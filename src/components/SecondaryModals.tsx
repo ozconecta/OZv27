@@ -8,6 +8,7 @@ import {
   WHATSAPP_DISPLAY,
   buildWhatsAppUrl,
 } from '../data/ozData';
+import { createLeadSubmission } from '../services/cmsFirestore';
 
 interface ProductDetailModalProps {
   item: CatalogItem | null;
@@ -161,18 +162,19 @@ export const RoadmapModal: React.FC<RoadmapModalProps> = ({ isOpen, onClose }) =
     setError(null);
     setRegistered(true);
 
-    void fetch('/api/leads', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        source: 'roadmap',
-        name: 'Lista Piloto MVP 2',
-        email: email.trim(),
-        objective: 'Automação n8n & Atendimento IA (MVP 2)',
-        timing: 'Planejamento',
-        pageSlug: typeof window !== 'undefined' ? window.location.pathname : '/',
-      }),
-    }).catch(() => {});
+    void createLeadSubmission({
+      source: 'roadmap',
+      name: 'Lista Piloto MVP 2',
+      company: '',
+      email: email.trim(),
+      whatsapp: '',
+      objective: 'Automação n8n & Atendimento IA (MVP 2)',
+      timing: 'Planejamento',
+      notes: 'Inscrição na lista piloto MVP 2 pelo modal do roadmap.',
+      pageSlug: typeof window !== 'undefined' ? window.location.pathname : '/',
+    }).catch((err) => {
+      console.error('Erro ao salvar inscrição roadmap:', err);
+    });
   };
 
   return (

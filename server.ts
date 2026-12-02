@@ -110,30 +110,37 @@ function injectSeoMetaIntoHtml(html: string, req: Request): string {
   const reqSlug = normalizeSlug(req.path);
   const page =
     getPageBySlug(db, reqSlug) ??
-    (reqSlug === '/admin-seo'
-      ? {
-          id: 'admin-seo',
-          slug: '/admin-seo',
-          navLabel: 'Painel SEO & GEO',
-          isCore: true,
-          pageHeadline: 'Painel SEO & GEO — OZCONECTA',
-          pageSubheadline: 'Gerenciador de metadados SEO e GEO.',
-          focusKeyword: 'painel seo geo',
-          secondaryKeywords: [],
-          seoTitle: 'Painel SEO & GEO Estilo Yoast — OZCONECTA',
-          metaDescription: 'Gerenciamento interno de metadados SEO, OpenGraph, Schema.org e GEO da OZCONECTA.',
-          canonicalUrl: '',
-          robots: 'noindex, nofollow' as RobotsDirective,
-          ogTitle: 'Painel SEO & GEO — OZCONECTA',
-          ogDescription: 'Gerenciamento interno de SEO & GEO.',
-          schemaType: 'WebPage' as SchemaTypeOption,
-          geoRegion: 'Florianópolis, SC, Brasil',
-          geoSummary: '',
-          geoFacts: [],
-          faqItems: [],
-          updatedAt: new Date().toISOString(),
-        }
-      : getPageBySlug(db, '/'));
+      (reqSlug === '/admin-seo' || reqSlug === '/admin'
+        ? {
+            id: 'admin-seo',
+            slug: '/admin-seo',
+            navLabel: 'Painel CMS & SEO/GEO',
+            showInNav: false,
+            navOrder: 99,
+            isCore: true,
+            published: false,
+            pageHeadline: 'Painel CMS & SEO/GEO — OZCONECTA',
+            pageSubheadline: 'Gerenciador de conteúdo e metadados SEO/GEO.',
+            bodyParagraphs: [],
+            highlights: [],
+            ctaLabel: 'Acessar Painel',
+            ctaObjective: 'Assinar um SaaS' as PageSeoRecord['ctaObjective'],
+            focusKeyword: 'painel seo geo',
+            secondaryKeywords: [],
+            seoTitle: 'Gerenciador CMS & SEO/GEO Estilo Yoast — OZCONECTA',
+            metaDescription: 'Gerenciamento interno de páginas, conteúdo, SEO, Schema.org e GEO da OZCONECTA.',
+            canonicalUrl: '',
+            robots: 'noindex, nofollow' as RobotsDirective,
+            ogTitle: 'Gerenciador CMS & SEO/GEO — OZCONECTA',
+            ogDescription: 'Gerenciamento interno de CMS, SEO & GEO.',
+            schemaType: 'WebPage' as SchemaTypeOption,
+            geoRegion: 'Florianópolis, SC, Brasil',
+            geoSummary: '',
+            geoFacts: [],
+            faqItems: [],
+            updatedAt: new Date().toISOString(),
+          }
+        : getPageBySlug(db, '/'));
 
   if (!page) return html;
 
@@ -265,7 +272,10 @@ function sanitizePagePayload(
       typeof body.navLabel === 'string' && body.navLabel.trim()
         ? body.navLabel.trim()
         : existing?.navLabel ?? slug,
+    showInNav: typeof body.showInNav === 'boolean' ? body.showInNav : existing?.showInNav ?? false,
+    navOrder: typeof body.navOrder === 'number' ? body.navOrder : existing?.navOrder ?? 99,
     isCore: existing?.isCore ?? false,
+    published: typeof body.published === 'boolean' ? body.published : existing?.published ?? true,
     pageHeadline:
       typeof body.pageHeadline === 'string' && body.pageHeadline.trim()
         ? body.pageHeadline.trim()
@@ -274,6 +284,18 @@ function sanitizePagePayload(
       typeof body.pageSubheadline === 'string'
         ? body.pageSubheadline.trim()
         : existing?.pageSubheadline ?? metaDescription,
+    bodyParagraphs: Array.isArray(body.bodyParagraphs)
+      ? body.bodyParagraphs.filter((s): s is string => typeof s === 'string')
+      : existing?.bodyParagraphs ?? [],
+    highlights: Array.isArray(body.highlights)
+      ? body.highlights.filter((s): s is string => typeof s === 'string')
+      : existing?.highlights ?? [],
+    ctaLabel:
+      typeof body.ctaLabel === 'string' && body.ctaLabel.trim()
+        ? body.ctaLabel.trim()
+        : existing?.ctaLabel ?? 'Solicitar Proposta',
+    ctaObjective:
+      (body.ctaObjective as PageSeoRecord['ctaObjective']) ?? existing?.ctaObjective ?? 'Assinar um SaaS',
     focusKeyword:
       typeof body.focusKeyword === 'string' ? body.focusKeyword.trim() : existing?.focusKeyword ?? '',
     secondaryKeywords,

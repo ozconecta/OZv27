@@ -19,6 +19,9 @@ import {
 import { DiagnosticObjective, HERO_SLIDES, HeroSlide } from '../data/ozData';
 
 interface HeroCarouselProps {
+  slides?: HeroSlide[];
+  primaryCtaLabel?: string;
+  secondaryCtaLabel?: string;
   onExploreSolutions: () => void;
   onSimulateProject: (presetObjective?: DiagnosticObjective) => void;
 }
@@ -235,33 +238,38 @@ const HeroSlidePreview: React.FC<{ slide: HeroSlide }> = ({ slide }) => {
 };
 
 export const HeroCarousel: React.FC<HeroCarouselProps> = ({
+  slides,
+  primaryCtaLabel = 'Explorar Soluções',
+  secondaryCtaLabel = 'Simular Projeto',
   onExploreSolutions,
   onSimulateProject,
 }) => {
+  const activeSlides = slides && slides.length > 0 ? slides : HERO_SLIDES;
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
-  const currentSlide = HERO_SLIDES[activeIndex];
+  const safeIndex = activeIndex >= activeSlides.length ? 0 : activeIndex;
+  const currentSlide = activeSlides[safeIndex];
 
   useEffect(() => {
     const prefersReducedMotion =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (isPaused || prefersReducedMotion) return;
+    if (isPaused || prefersReducedMotion || activeSlides.length <= 1) return;
 
     const timer = window.setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % HERO_SLIDES.length);
+      setActiveIndex((prev) => (prev + 1) % activeSlides.length);
     }, 6500);
 
     return () => window.clearInterval(timer);
-  }, [isPaused]);
+  }, [isPaused, activeSlides.length]);
 
   const handlePrev = () => {
-    setActiveIndex((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
+    setActiveIndex((prev) => (prev - 1 + activeSlides.length) % activeSlides.length);
   };
 
   const handleNext = () => {
-    setActiveIndex((prev) => (prev + 1) % HERO_SLIDES.length);
+    setActiveIndex((prev) => (prev + 1) % activeSlides.length);
   };
 
   return (
@@ -304,7 +312,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
                   onClick={onExploreSolutions}
                   className="inline-flex items-center gap-2 bg-[#F97316] hover:bg-[#FF5500] text-white font-semibold text-sm px-6 py-3.5 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                 >
-                  <span>Explorar Soluções</span>
+                  <span>{primaryCtaLabel}</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </button>
 
@@ -313,15 +321,15 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
                   onClick={() => onSimulateProject(currentSlide.objectivePreset)}
                   className="inline-flex items-center gap-2 bg-transparent hover:bg-[#18181B] text-[#F8FAFC] border border-[#27272A] hover:border-[#F97316] font-semibold text-sm px-6 py-3.5 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]"
                 >
-                  <span>Simular Projeto</span>
+                  <span>{secondaryCtaLabel}</span>
                 </button>
               </div>
 
               {/* Carousel Controls: Bar Indicators + Prev/Next + Pause */}
               <div className="flex items-center justify-between pt-4 border-t border-[#27272A]">
                 <div className="flex items-center gap-2.5" role="tablist" aria-label="Slides dos pilares OZCONECTA">
-                  {HERO_SLIDES.map((slide, index) => {
-                    const isActive = index === activeIndex;
+                  {activeSlides.map((slide, index) => {
+                    const isActive = index === safeIndex;
                     return (
                       <button
                         key={slide.id}
@@ -345,7 +353,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
                     );
                   })}
                   <span className="ml-2 text-xs font-mono text-zinc-400 tabular-nums">
-                    0{activeIndex + 1} / 0{HERO_SLIDES.length}
+                    0{safeIndex + 1} / 0{activeSlides.length}
                   </span>
                 </div>
 

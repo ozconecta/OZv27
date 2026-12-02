@@ -14,15 +14,17 @@ import {
   ShieldCheck,
   Workflow,
 } from 'lucide-react';
-import { PageSeoRecord } from '../../shared/seoTypes';
+import {
+  CmsHomeContent,
+  DEFAULT_HOME_CONTENT,
+  PageSeoRecord,
+} from '../../shared/seoTypes';
 import {
   BLOG_ARTICLES,
   CATALOG_ITEMS,
   CatalogCategory,
   CatalogItem,
   DiagnosticObjective,
-  MVP1_PILLARS,
-  PROCESS_STEPS,
   ROADMAP_MVP2_ITEMS,
 } from '../data/ozData';
 import { AcquisitionAndProcess } from './AcquisitionAndProcess';
@@ -38,7 +40,7 @@ interface PageHeaderBannerProps {
 const PageHeaderBanner: React.FC<PageHeaderBannerProps> = ({
   page,
   onNavigate,
-  primaryActionLabel = 'Simular Escopo',
+  primaryActionLabel,
   onPrimaryAction,
 }) => (
   <section className="bg-[#09090B] text-[#F8FAFC] pt-28 pb-16 border-b border-[#27272A]">
@@ -81,7 +83,7 @@ const PageHeaderBanner: React.FC<PageHeaderBannerProps> = ({
               onClick={onPrimaryAction}
               className="inline-flex items-center gap-2 bg-[#F97316] hover:bg-[#FF5500] text-white font-semibold text-sm px-6 py-3.5 rounded-md transition-colors whitespace-nowrap cursor-pointer"
             >
-              <span>{primaryActionLabel}</span>
+              <span>{primaryActionLabel || page.ctaLabel || 'Simular Escopo'}</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </button>
           )}
@@ -90,6 +92,45 @@ const PageHeaderBanner: React.FC<PageHeaderBannerProps> = ({
     </div>
   </section>
 );
+
+const EditableBodySection: React.FC<{ page: PageSeoRecord }> = ({ page }) => {
+  if (page.bodyParagraphs.length === 0 && page.highlights.length === 0) {
+    return null;
+  }
+
+  return (
+    <section className="bg-[#09090B] text-[#F8FAFC] py-12 border-b border-[#27272A]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        {page.bodyParagraphs.length > 0 && (
+          <div className={`${page.highlights.length > 0 ? 'lg:col-span-7' : 'lg:col-span-12'} space-y-4`}>
+            {page.bodyParagraphs.map((paragraph, idx) => (
+              <p key={idx} className="text-sm sm:text-base text-zinc-300 leading-relaxed">
+                {paragraph}
+              </p>
+            ))}
+          </div>
+        )}
+        {page.highlights.length > 0 && (
+          <div
+            className={`${
+              page.bodyParagraphs.length > 0 ? 'lg:col-span-5' : 'lg:col-span-12'
+            } bg-[#18181B] border border-[#27272A] rounded-xl p-5 space-y-3`}
+          >
+            <div className="font-mono text-xs text-[#F97316]">DIFERENCIAIS DA SOLUÇÃO</div>
+            <ul className="space-y-2.5 text-xs sm:text-sm text-zinc-200">
+              {page.highlights.map((item, idx) => (
+                <li key={idx} className="flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-[#F97316] shrink-0 mt-0.5" aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+};
 
 const GeoAndFaqSection: React.FC<{ page: PageSeoRecord }> = ({ page }) => {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -144,7 +185,7 @@ const GeoAndFaqSection: React.FC<{ page: PageSeoRecord }> = ({ page }) => {
                   const isOpen = openFaq === idx;
                   return (
                     <div
-                      key={faq.question}
+                      key={`${faq.question}-${idx}`}
                       className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg overflow-hidden"
                     >
                       <button
@@ -184,6 +225,8 @@ const GeoAndFaqSection: React.FC<{ page: PageSeoRecord }> = ({ page }) => {
 
 interface SubPageProps {
   page: PageSeoRecord;
+  catalogItems?: CatalogItem[];
+  homeContent?: CmsHomeContent;
   onNavigate: (slug: string) => void;
   onOpenDiagnostic: (preset?: DiagnosticObjective) => void;
   onSelectCatalogItem: (item: CatalogItem) => void;
@@ -191,11 +234,13 @@ interface SubPageProps {
 
 export const SistemasSaasPage: React.FC<SubPageProps> = ({
   page,
+  catalogItems,
   onNavigate,
   onOpenDiagnostic,
   onSelectCatalogItem,
 }) => {
-  const saasAndCustom = CATALOG_ITEMS.filter(
+  const source = catalogItems && catalogItems.length > 0 ? catalogItems : CATALOG_ITEMS;
+  const saasAndCustom = source.filter(
     (item) => item.category === 'saas' || item.id === 'sistema-sob-medida'
   );
 
@@ -204,9 +249,11 @@ export const SistemasSaasPage: React.FC<SubPageProps> = ({
       <PageHeaderBanner
         page={page}
         onNavigate={onNavigate}
-        primaryActionLabel="Simular SaaS ou Sistema"
-        onPrimaryAction={() => onOpenDiagnostic('Site + Sistema Sob Medida')}
+        primaryActionLabel={page.ctaLabel || 'Simular SaaS ou Sistema'}
+        onPrimaryAction={() => onOpenDiagnostic(page.ctaObjective || 'Site + Sistema Sob Medida')}
       />
+
+      <EditableBodySection page={page} />
 
       <section className="bg-[#111827] text-[#F8FAFC] py-16 lg:py-20 border-b border-[#27272A]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
@@ -255,20 +302,24 @@ export const SistemasSaasPage: React.FC<SubPageProps> = ({
 
 export const VpsCpanelPage: React.FC<SubPageProps> = ({
   page,
+  catalogItems,
   onNavigate,
   onOpenDiagnostic,
   onSelectCatalogItem,
 }) => {
-  const vpsItems = CATALOG_ITEMS.filter((item) => item.category === 'vps');
+  const source = catalogItems && catalogItems.length > 0 ? catalogItems : CATALOG_ITEMS;
+  const vpsItems = source.filter((item) => item.category === 'vps');
 
   return (
     <div>
       <PageHeaderBanner
         page={page}
         onNavigate={onNavigate}
-        primaryActionLabel="Dimensionar VPS cPanel"
-        onPrimaryAction={() => onOpenDiagnostic('VPS cPanel Gerenciada')}
+        primaryActionLabel={page.ctaLabel || 'Dimensionar VPS cPanel'}
+        onPrimaryAction={() => onOpenDiagnostic(page.ctaObjective || 'VPS cPanel Gerenciada')}
       />
+
+      <EditableBodySection page={page} />
 
       <section className="bg-[#111827] text-[#F8FAFC] py-16 lg:py-20 border-b border-[#27272A]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
@@ -361,9 +412,11 @@ export const SitesLpsPage: React.FC<SubPageProps> = ({
       <PageHeaderBanner
         page={page}
         onNavigate={onNavigate}
-        primaryActionLabel="Orçar Site ou Landing Page"
-        onPrimaryAction={() => onOpenDiagnostic('Landing Page + SEO/GEO')}
+        primaryActionLabel={page.ctaLabel || 'Orçar Site ou Landing Page'}
+        onPrimaryAction={() => onOpenDiagnostic(page.ctaObjective || 'Landing Page + SEO/GEO')}
       />
+
+      <EditableBodySection page={page} />
 
       <section className="bg-[#111827] text-[#F8FAFC] py-16 lg:py-20 border-b border-[#27272A]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -424,6 +477,7 @@ export const SitesLpsPage: React.FC<SubPageProps> = ({
 
 export const SeoGeoPage: React.FC<SubPageProps> = ({
   page,
+  homeContent,
   onNavigate,
   onOpenDiagnostic,
 }) => {
@@ -432,11 +486,13 @@ export const SeoGeoPage: React.FC<SubPageProps> = ({
       <PageHeaderBanner
         page={page}
         onNavigate={onNavigate}
-        primaryActionLabel="Auditar SEO & GEO do Projeto"
-        onPrimaryAction={() => onOpenDiagnostic('Landing Page + SEO/GEO')}
+        primaryActionLabel={page.ctaLabel || 'Auditar SEO & GEO do Projeto'}
+        onPrimaryAction={() => onOpenDiagnostic(page.ctaObjective || 'Landing Page + SEO/GEO')}
       />
 
-      <AcquisitionAndProcess />
+      <EditableBodySection page={page} />
+
+      <AcquisitionAndProcess homeContent={homeContent} />
 
       {/* Live Schema.org & GEO Inspector */}
       <section className="bg-[#111827] text-[#F8FAFC] py-16 border-b border-[#27272A]">
@@ -455,7 +511,7 @@ export const SeoGeoPage: React.FC<SubPageProps> = ({
               className="inline-flex items-center gap-2 border border-[#F97316] text-[#F97316] hover:bg-[#F97316] hover:text-white text-xs font-semibold px-4 py-2.5 rounded-md transition-colors cursor-pointer"
             >
               <Code2 className="w-4 h-4" aria-hidden="true" />
-              <span>Abrir Painel SEO &amp; GEO Estilo Yoast</span>
+              <span>Abrir Gerenciador CMS &amp; SEO/GEO</span>
             </button>
           </div>
 
@@ -486,6 +542,8 @@ export const SeoGeoPage: React.FC<SubPageProps> = ({
 
 export const ProjetosPage: React.FC<SubPageProps> = ({
   page,
+  catalogItems,
+  homeContent,
   onNavigate,
   onOpenDiagnostic,
   onSelectCatalogItem,
@@ -497,10 +555,19 @@ export const ProjetosPage: React.FC<SubPageProps> = ({
       <PageHeaderBanner
         page={page}
         onNavigate={onNavigate}
-        primaryActionLabel="Iniciar Novo Projeto"
-        onPrimaryAction={() => onOpenDiagnostic('Site + Sistema Sob Medida')}
+        primaryActionLabel={page.ctaLabel || 'Iniciar Novo Projeto'}
+        onPrimaryAction={() => onOpenDiagnostic(page.ctaObjective || 'Site + Sistema Sob Medida')}
       />
-      <EcosystemCatalog activeTab={tab} onTabChange={setTab} onSelectItem={onSelectCatalogItem} />
+      <EditableBodySection page={page} />
+      <EcosystemCatalog
+        items={catalogItems}
+        kicker={homeContent?.catalogKicker}
+        title={homeContent?.catalogTitle}
+        subtitle={homeContent?.catalogSubtitle}
+        activeTab={tab}
+        onTabChange={setTab}
+        onSelectItem={onSelectCatalogItem}
+      />
       <GeoAndFaqSection page={page} />
     </div>
   );
@@ -508,24 +575,32 @@ export const ProjetosPage: React.FC<SubPageProps> = ({
 
 export const ProcessoPage: React.FC<SubPageProps> = ({
   page,
+  homeContent = DEFAULT_HOME_CONTENT,
   onNavigate,
   onOpenDiagnostic,
 }) => {
+  const steps =
+    homeContent.processSteps.length > 0
+      ? homeContent.processSteps
+      : DEFAULT_HOME_CONTENT.processSteps;
+
   return (
     <div>
       <PageHeaderBanner
         page={page}
         onNavigate={onNavigate}
-        primaryActionLabel="Agendar Diagnóstico"
-        onPrimaryAction={() => onOpenDiagnostic('Site + Sistema Sob Medida')}
+        primaryActionLabel={page.ctaLabel || 'Agendar Diagnóstico'}
+        onPrimaryAction={() => onOpenDiagnostic(page.ctaObjective || 'Site + Sistema Sob Medida')}
       />
+
+      <EditableBodySection page={page} />
 
       <section className="bg-white text-[#0F172A] py-16 lg:py-20 border-b border-[#E2E8F0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {PROCESS_STEPS.map((step) => (
+            {steps.map((step, idx) => (
               <div
-                key={step.number}
+                key={`${step.number}-${idx}`}
                 className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-6 flex flex-col justify-between gap-4"
               >
                 <div className="space-y-3">
@@ -589,9 +664,11 @@ export const BlogPage: React.FC<SubPageProps> = ({
       <PageHeaderBanner
         page={page}
         onNavigate={onNavigate}
-        primaryActionLabel="Falar com Engenharia"
-        onPrimaryAction={() => onOpenDiagnostic('Landing Page + SEO/GEO')}
+        primaryActionLabel={page.ctaLabel || 'Falar com Engenharia'}
+        onPrimaryAction={() => onOpenDiagnostic(page.ctaObjective || 'Landing Page + SEO/GEO')}
       />
+
+      <EditableBodySection page={page} />
 
       <section className="bg-[#F8FAFC] text-[#0F172A] py-16 lg:py-20 border-b border-[#E2E8F0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
@@ -653,22 +730,30 @@ export const BlogPage: React.FC<SubPageProps> = ({
 
 export const CustomLandingPage: React.FC<SubPageProps> = ({
   page,
+  homeContent = DEFAULT_HOME_CONTENT,
   onNavigate,
   onOpenDiagnostic,
 }) => {
+  const pillars =
+    homeContent.mvp1Pillars.length > 0
+      ? homeContent.mvp1Pillars
+      : DEFAULT_HOME_CONTENT.mvp1Pillars;
+
   return (
     <div>
       <PageHeaderBanner
         page={page}
         onNavigate={onNavigate}
-        primaryActionLabel="Solicitar Proposta"
-        onPrimaryAction={() => onOpenDiagnostic('Landing Page + SEO/GEO')}
+        primaryActionLabel={page.ctaLabel || 'Solicitar Proposta'}
+        onPrimaryAction={() => onOpenDiagnostic(page.ctaObjective || 'Landing Page + SEO/GEO')}
       />
+
+      <EditableBodySection page={page} />
 
       <section className="bg-[#111827] text-[#F8FAFC] py-16 border-b border-[#27272A]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-6">
-          {MVP1_PILLARS.map((pillar) => (
-            <div key={pillar.number} className="bg-[#18181B] border border-[#27272A] rounded-xl p-6 space-y-2">
+          {pillars.map((pillar, idx) => (
+            <div key={`${pillar.number}-${idx}`} className="bg-[#18181B] border border-[#27272A] rounded-xl p-6 space-y-2">
               <div className="font-mono text-xs text-[#F97316]">{pillar.number}.</div>
               <h2 className="font-display font-bold text-lg text-white">{pillar.title}</h2>
               <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">{pillar.description}</p>

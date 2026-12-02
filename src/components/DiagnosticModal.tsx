@@ -6,6 +6,7 @@ import {
   WHATSAPP_DISPLAY,
   buildWhatsAppUrl,
 } from '../data/ozData';
+import { createLeadSubmission } from '../services/cmsFirestore';
 
 interface DiagnosticModalProps {
   isOpen: boolean;
@@ -100,21 +101,19 @@ export const DiagnosticModal: React.FC<DiagnosticModalProps> = ({
     setError(null);
     setSubmitted(true);
 
-    void fetch('/api/leads', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        source: 'diagnostico',
-        name: name.trim(),
-        company: company.trim(),
-        email: email.trim(),
-        whatsapp: whatsapp.trim(),
-        objective,
-        timing,
-        notes: notes.trim(),
-        pageSlug: typeof window !== 'undefined' ? window.location.pathname : '/',
-      }),
-    }).catch(() => {});
+    void createLeadSubmission({
+      source: 'diagnostico',
+      name: name.trim(),
+      company: company.trim(),
+      email: email.trim(),
+      whatsapp: whatsapp.trim(),
+      objective,
+      timing,
+      notes: notes.trim(),
+      pageSlug: typeof window !== 'undefined' ? window.location.pathname : '/',
+    }).catch((err) => {
+      console.error('Erro ao salvar diagnóstico:', err);
+    });
   };
 
   const resetAndClose = () => {

@@ -1,0 +1,582 @@
+{
+  "entities": {
+    "CmsPage": {
+      "title": "CmsPage",
+      "description": "Editable website page with content blocks and Yoast-style SEO/GEO metadata.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "^\\/[a-zA-Z0-9\\-\\/]*$"
+        },
+        "navLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "showInNav": {
+          "type": "boolean"
+        },
+        "navOrder": {
+          "type": "number"
+        },
+        "isCore": {
+          "type": "boolean"
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "pageHeadline": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "pageSubheadline": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "bodyParagraphs": {
+          "type": "array",
+          "description": "Editable editorial paragraphs (max 12)."
+        },
+        "highlights": {
+          "type": "array",
+          "description": "Editable highlight bullets (max 12)."
+        },
+        "ctaLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "ctaObjective": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "focusKeyword": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "secondaryKeywords": {
+          "type": "array",
+          "description": "Secondary keywords (max 15)."
+        },
+        "seoTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "metaDescription": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 320
+        },
+        "canonicalUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "robots": {
+          "type": "string",
+          "enum": ["index, follow", "noindex, follow", "noindex, nofollow"]
+        },
+        "ogTitle": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "ogDescription": {
+          "type": "string",
+          "maxLength": 320
+        },
+        "schemaType": {
+          "type": "string",
+          "enum": ["Organization", "WebPage", "SoftwareApplication", "Service", "CollectionPage", "Blog"]
+        },
+        "geoRegion": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "geoSummary": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "geoFacts": {
+          "type": "array",
+          "description": "Verifiable facts for AI/GEO citations (max 15)."
+        },
+        "faqItems": {
+          "type": "array",
+          "description": "Structured FAQ items (max 15)."
+        },
+        "updatedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "slug",
+        "navLabel",
+        "showInNav",
+        "navOrder",
+        "isCore",
+        "published",
+        "pageHeadline",
+        "pageSubheadline",
+        "bodyParagraphs",
+        "highlights",
+        "ctaLabel",
+        "ctaObjective",
+        "focusKeyword",
+        "secondaryKeywords",
+        "seoTitle",
+        "metaDescription",
+        "canonicalUrl",
+        "robots",
+        "ogTitle",
+        "ogDescription",
+        "schemaType",
+        "geoRegion",
+        "geoSummary",
+        "geoFacts",
+        "faqItems",
+        "updatedByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CmsHomeContent": {
+      "title": "CmsHomeContent",
+      "description": "Editable structured sections and hero slides for the OZCONECTA Home page.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "heroSlides": {
+          "type": "array",
+          "description": "Hero carousel slides (1 to 6)."
+        },
+        "heroPrimaryCta": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "heroSecondaryCta": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "diagnosticTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "verticalCardKicker": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "verticalCardTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "verticalCardSubtitle": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "verticalMetrics": {
+          "type": "array",
+          "description": "Vertical metric highlights (max 8)."
+        },
+        "pillarsKicker": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "pillarsTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "mvp1Pillars": {
+          "type": "array",
+          "description": "MVP 1 pillars list (max 8)."
+        },
+        "catalogKicker": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "catalogTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "catalogSubtitle": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "acquisitionKicker": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "acquisitionTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "acquisitionDescription": {
+          "type": "string",
+          "maxLength": 800
+        },
+        "acquisitionBullets": {
+          "type": "array",
+          "description": "Acquisition bullets (max 8)."
+        },
+        "processKicker": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "processTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "processSubtitle": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "processSteps": {
+          "type": "array",
+          "description": "Delivery process steps (max 8)."
+        },
+        "bannerLeftKicker": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "bannerLeftTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "bannerLeftDescription": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "bannerLeftCta": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "bannerRightKicker": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "bannerRightTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "bannerRightDescription": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "bannerRightCta": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "updatedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "heroSlides",
+        "heroPrimaryCta",
+        "heroSecondaryCta",
+        "diagnosticTitle",
+        "verticalCardKicker",
+        "verticalCardTitle",
+        "verticalCardSubtitle",
+        "verticalMetrics",
+        "pillarsKicker",
+        "pillarsTitle",
+        "mvp1Pillars",
+        "catalogKicker",
+        "catalogTitle",
+        "catalogSubtitle",
+        "acquisitionKicker",
+        "acquisitionTitle",
+        "acquisitionDescription",
+        "acquisitionBullets",
+        "processKicker",
+        "processTitle",
+        "processSubtitle",
+        "processSteps",
+        "bannerLeftKicker",
+        "bannerLeftTitle",
+        "bannerLeftDescription",
+        "bannerLeftCta",
+        "bannerRightKicker",
+        "bannerRightTitle",
+        "bannerRightDescription",
+        "bannerRightCta",
+        "updatedByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CmsCatalogItem": {
+      "title": "CmsCatalogItem",
+      "description": "Editable product, service, or VPS offering shown in the 4x2 ecosystem catalog.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "category": {
+          "type": "string",
+          "enum": ["saas", "sob-medida", "vps"]
+        },
+        "badgeText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "badgeVariant": {
+          "type": "string",
+          "enum": ["orange", "red", "white", "gray"]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "stack": {
+          "type": "array",
+          "description": "Stack tags (max 8)."
+        },
+        "contractModel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "priceIndicator": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "objectivePreset": {
+          "type": "string",
+          "enum": [
+            "Assinar um SaaS",
+            "Site + Sistema Sob Medida",
+            "VPS cPanel Gerenciada",
+            "Landing Page + SEO/GEO"
+          ]
+        },
+        "previewKind": {
+          "type": "string",
+          "enum": [
+            "gestorplus",
+            "ozgestor",
+            "broox",
+            "ozmart",
+            "custom",
+            "landing",
+            "vps-start",
+            "vps-pro"
+          ]
+        },
+        "highlights": {
+          "type": "array",
+          "description": "Key highlights (max 8)."
+        },
+        "deliverables": {
+          "type": "array",
+          "description": "Included deliverables (max 8)."
+        },
+        "architectureNote": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "sortOrder": {
+          "type": "number"
+        },
+        "updatedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "category",
+        "badgeText",
+        "badgeVariant",
+        "description",
+        "stack",
+        "contractModel",
+        "priceIndicator",
+        "objectivePreset",
+        "previewKind",
+        "highlights",
+        "deliverables",
+        "architectureNote",
+        "sortOrder",
+        "updatedByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LeadSubmission": {
+      "title": "LeadSubmission",
+      "description": "Lead or diagnostic request captured from site forms (PII restricted to admin reads).",
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "enum": ["diagnostico", "roadmap", "consultor-virtual"]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "company": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "whatsapp": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "objective": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "timing": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "pageSlug": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "source",
+        "name",
+        "company",
+        "email",
+        "whatsapp",
+        "objective",
+        "timing",
+        "notes",
+        "pageSlug",
+        "createdAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Explicit admin allowlist document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/cms_pages/{pageId}": {
+      "schema": { "$ref": "#/entities/CmsPage" },
+      "description": "Publicly readable editable pages with Yoast SEO/GEO metadata; writable only by verified admins."
+    },
+    "/cms_home/{docId}": {
+      "schema": { "$ref": "#/entities/CmsHomeContent" },
+      "description": "Publicly readable structured Home page content; writable only by verified admins."
+    },
+    "/cms_catalog/{itemId}": {
+      "schema": { "$ref": "#/entities/CmsCatalogItem" },
+      "description": "Publicly readable catalog items; writable only by verified admins."
+    },
+    "/leads/{leadId}": {
+      "schema": { "$ref": "#/entities/LeadSubmission" },
+      "description": "Public write-only lead submissions; readable and deletable only by verified admins."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Admin role documents readable only by admins."
+    }
+  }
+}

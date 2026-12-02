@@ -8,6 +8,12 @@ export type SchemaTypeOption =
 
 export type RobotsDirective = 'index, follow' | 'noindex, follow' | 'noindex, nofollow';
 
+export type DiagnosticObjective =
+  | 'Assinar um SaaS'
+  | 'Site + Sistema Sob Medida'
+  | 'VPS cPanel Gerenciada'
+  | 'Landing Page + SEO/GEO';
+
 export interface FaqItem {
   question: string;
   answer: string;
@@ -17,9 +23,16 @@ export interface PageSeoRecord {
   id: string;
   slug: string;
   navLabel: string;
+  showInNav: boolean;
+  navOrder: number;
   isCore: boolean;
+  published: boolean;
   pageHeadline: string;
   pageSubheadline: string;
+  bodyParagraphs: string[];
+  highlights: string[];
+  ctaLabel: string;
+  ctaObjective: DiagnosticObjective;
   focusKeyword: string;
   secondaryKeywords: string[];
   seoTitle: string;
@@ -33,7 +46,77 @@ export interface PageSeoRecord {
   geoSummary: string;
   geoFacts: string[];
   faqItems: FaqItem[];
+  updatedByUid?: string;
+  createdAt?: string;
   updatedAt: string;
+}
+
+export interface HomeHeroSlide {
+  id: string;
+  kicker: string;
+  title: string;
+  subtitle: string;
+  stackLabel: string;
+  objectivePreset: DiagnosticObjective;
+  previewType: 'saas' | 'vps' | 'n8n';
+}
+
+export interface HomeMetricItem {
+  value: string;
+  label: string;
+  detail: string;
+}
+
+export interface HomePillarItem {
+  number: string;
+  title: string;
+  description: string;
+  meta: string;
+}
+
+export interface HomeProcessStep {
+  number: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  deliverable: string;
+}
+
+export interface CmsHomeContent {
+  id: string;
+  heroSlides: HomeHeroSlide[];
+  heroPrimaryCta: string;
+  heroSecondaryCta: string;
+  diagnosticTitle: string;
+  verticalCardKicker: string;
+  verticalCardTitle: string;
+  verticalCardSubtitle: string;
+  verticalMetrics: HomeMetricItem[];
+  pillarsKicker: string;
+  pillarsTitle: string;
+  mvp1Pillars: HomePillarItem[];
+  catalogKicker: string;
+  catalogTitle: string;
+  catalogSubtitle: string;
+  acquisitionKicker: string;
+  acquisitionTitle: string;
+  acquisitionDescription: string;
+  acquisitionBullets: string[];
+  processKicker: string;
+  processTitle: string;
+  processSubtitle: string;
+  processSteps: HomeProcessStep[];
+  bannerLeftKicker: string;
+  bannerLeftTitle: string;
+  bannerLeftDescription: string;
+  bannerLeftCta: string;
+  bannerRightKicker: string;
+  bannerRightTitle: string;
+  bannerRightDescription: string;
+  bannerRightCta: string;
+  updatedByUid?: string;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 export interface LeadRecord {
@@ -62,15 +145,179 @@ export interface CmsDatabase {
   leads: LeadRecord[];
 }
 
+export const DEFAULT_HOME_CONTENT: CmsHomeContent = {
+  id: 'main',
+  heroSlides: [
+    {
+      id: 'saas-sob-medida',
+      kicker: 'Pilar 01 · Engenharia B2B & Plataformas SaaS',
+      title: 'Produtos SaaS prontos para escalar e Sistemas Web sob medida.',
+      subtitle:
+        'Assine plataformas próprias consolidadas (GestorPlus, OZGESTOR, Broox, OzMart) ou contrate engenharia B2B exclusiva em arquitetura full-stack sem código legado.',
+      stackLabel: 'REACT · TYPESCRIPT · NODE/EXPRESS · POSTGRES · DOCKER',
+      objectivePreset: 'Site + Sistema Sob Medida',
+      previewType: 'saas',
+    },
+    {
+      id: 'vps-cpanel',
+      kicker: 'Pilar 02 · Cloud & Infraestrutura Dedicada',
+      title: 'Infraestrutura VPS dedicada com cPanel/WHM e alta disponibilidade.',
+      subtitle:
+        'Servidores com armazenamento NVMe corporativo, isolamento estrito de recursos, AutoSSL automatizado, snapshots diários e suporte técnico direto com quem opera o cluster.',
+      stackLabel: 'ALMALINUX · CPANEL/WHM · NVME RAID-10 · DOCKER · AUTOSSL',
+      objectivePreset: 'VPS cPanel Gerenciada',
+      previewType: 'vps',
+    },
+    {
+      id: 'n8n-ia-roadmap',
+      kicker: 'Pilar 03 · Roadmap MVP 2 · Orquestração & IA',
+      title: 'Fluxos inteligentes com n8n conectando WhatsApp, CRM e IA.',
+      subtitle:
+        'Automação de triagem comercial, qualificação instantânea de leads em tempo real e sincronização bidirecional direta com o funil do OZGESTOR e APIs corporativas.',
+      stackLabel: 'N8N WORKFLOWS · WHATSAPP API · WEBHOOKS · OZGESTOR CRM',
+      objectivePreset: 'Assinar um SaaS',
+      previewType: 'n8n',
+    },
+  ],
+  heroPrimaryCta: 'Explorar Soluções',
+  heroSecondaryCta: 'Simular Projeto',
+  diagnosticTitle: 'O que você precisa resolver?',
+  verticalCardKicker: 'ENGENHARIA & CONFIABILIDADE',
+  verticalCardTitle: 'Infraestrutura própria e código de produção sem atalhos.',
+  verticalCardSubtitle:
+    'Cada sistema, site ou servidor entregue pela OZCONECTA opera com métricas monitoradas e foco em receita recorrente.',
+  verticalMetrics: [
+    {
+      value: '99.98%',
+      label: 'Uptime VPS Gerenciada',
+      detail: 'Monitoramento contínuo e SLA dedicado em datacenters Tier III.',
+    },
+    {
+      value: '+4',
+      label: 'Produtos SaaS Ativos',
+      detail: 'GestorPlus, OZGESTOR, Broox e OzMart em operação recorrente.',
+    },
+    {
+      value: '100%',
+      label: 'Stack Full-Stack Nativa',
+      detail: 'React, TypeScript, Node/Express, Docker e PostgreSQL sem atalhos.',
+    },
+    {
+      value: 'B2B',
+      label: 'Foco em Recorrência & Escala',
+      detail: 'Arquitetura projetada para reduzir CAC e sustentar operação crítica.',
+    },
+  ],
+  pillarsKicker: 'ARQUITETURA DE ENTREGA MVP 1',
+  pillarsTitle: 'Três frentes integradas para sustentar operação e aquisição B2B',
+  mvp1Pillars: [
+    {
+      number: '01',
+      title: 'Plataformas SaaS & Sob Medida',
+      description:
+        'Modelo híbrido que une agilidade imediata com nossos softwares prontos por assinatura e engenharia sob medida para regras de negócio exclusivas.',
+      meta: 'Assinatura mensal · Projeto fechado ou squad dedicado',
+    },
+    {
+      number: '02',
+      title: 'Hospedagem VPS cPanel Gerenciada',
+      description:
+        'Servidores dedicados com painel cPanel/WHM configurados para sustentar aplicações críticas, portais, SaaS multi-tenant e e-commerces sem gargalos.',
+      meta: 'NVMe Enterprise · AutoSSL · Backups automatizados',
+    },
+    {
+      number: '03',
+      title: 'Aquisição Orgânica (SEO + GEO + Google Meu Negócio)',
+      description:
+        'Estruturação semântica e Schema.org para posicionar sua operação no Google tradicional, buscas locais no Maps e recomendações de IAs generativas (ChatGPT, Gemini, Perplexity).',
+      meta: 'Schema JSON-LD · Captura direta para CRM',
+    },
+  ],
+  catalogKicker: 'SOLUÇÕES EM PRODUÇÃO',
+  catalogTitle: 'Ecossistema de Produtos SaaS, Engenharia & Infraestrutura',
+  catalogSubtitle:
+    'Escolha plataformas prontas por assinatura, projetos de software exclusivos ou servidores VPS cPanel gerenciados.',
+  acquisitionKicker: 'MOTOR DE AQUISIÇÃO ORGÂNICA',
+  acquisitionTitle: 'Visibilidade em SEO, GEO e Google Meu Negócio conectada ao CRM',
+  acquisitionDescription:
+    'Não entregamos páginas isoladas. Cada Landing Page (/l/*) nasce estruturada para ranquear no Google, converter tráfego local do Maps e ser recomendada por motores de IA generativa (ChatGPT, Gemini, Perplexity), reduzindo o CAC antes de enviar o lead direto para o OZGESTOR.',
+  acquisitionBullets: [
+    'Arquitetura semântica e Schema.org (JSON-LD) pronta para buscas de IA (GEO)',
+    'Rotas dedicadas (/l/*) com Core Web Vitals otimizado em React ou WordPress VPS',
+    'Envio instantâneo de leads qualificados para o pipeline do OZGESTOR',
+  ],
+  processKicker: 'MÉTODO DE EXECUÇÃO',
+  processTitle: 'Processo de Entrega em 4 Etapas',
+  processSubtitle:
+    'Do levantamento de requisitos ao deploy em VPS cPanel gerenciada, com visibilidade semanal de escopo.',
+  processSteps: [
+    {
+      number: '01',
+      title: 'Diagnóstico & Escopo',
+      subtitle: 'Alinhamento de negócio',
+      description:
+        'Mapeamos gargalos operacionais, regras críticas e o melhor equilíbrio entre SaaS pronto, desenvolvimento exclusivo e capacidade de servidor.',
+      deliverable: 'Matriz de escopo & viabilidade',
+    },
+    {
+      number: '02',
+      title: 'Fluxos & Arquitetura UX',
+      subtitle: 'Modelagem técnica',
+      description:
+        'Desenhamos jornadas sem atrito, modelagem de banco de dados, contratos de API e protótipos de alta fidelidade antes de escrever código.',
+      deliverable: 'Arquitetura de dados & fluxos UX',
+    },
+    {
+      number: '03',
+      title: 'Engenharia Full-Stack',
+      subtitle: 'Construção incremental',
+      description:
+        'Implementação em React, TypeScript, Node/Express e Docker com entregas semanais testáveis, código limpo e foco em segurança.',
+      deliverable: 'Aplicação full-stack containerizada',
+    },
+    {
+      number: '04',
+      title: 'Deploy VPS cPanel & Escala',
+      subtitle: 'Produção monitorada',
+      description:
+        'Publicação em infraestrutura VPS NVMe gerenciada com AutoSSL, backups diários, SEO/GEO técnico ativo e suporte contínuo.',
+      deliverable: 'Ambiente em produção com SLA',
+    },
+  ],
+  bannerLeftKicker: 'ENGENHARIA SOB MEDIDA & SAAS',
+  bannerLeftTitle: 'Precisa de um Sistema Web ou SaaS Exclusivo?',
+  bannerLeftDescription:
+    'Solicite um escopo técnico personalizado com arquitetura React, Node/Express, Docker e deploy assistido em infraestrutura VPS dedicada.',
+  bannerLeftCta: 'Solicitar Orçamento',
+  bannerRightKicker: 'ROADMAP DE EVOLUÇÃO · MVP 2',
+  bannerRightTitle: 'Automação n8n & Atendimento IA (MVP 2)',
+  bannerRightDescription:
+    'Antecipe a integração de agentes inteligentes no seu WhatsApp e CRM OZGESTOR para qualificar leads 24/7 sem perda de contexto comercial.',
+  bannerRightCta: 'Conhecer Roadmap',
+};
+
 export const DEFAULT_SEO_PAGES: PageSeoRecord[] = [
   {
     id: 'home',
     slug: '/',
     navLabel: 'Início',
+    showInNav: false,
+    navOrder: 0,
     isCore: true,
+    published: true,
     pageHeadline: 'Engenharia SaaS, Sistemas Sob Medida e Infraestrutura VPS cPanel',
     pageSubheadline:
       'Plataformas próprias por assinatura, software B2B exclusivo, servidores NVMe gerenciados e aquisição orgânica SEO/GEO.',
+    bodyParagraphs: [
+      'A OZCONECTA integra plataformas SaaS por assinatura, desenvolvimento sob medida e servidores VPS cPanel gerenciados em uma arquitetura previsível para empresas B2B.',
+    ],
+    highlights: [
+      'Uptime 99.98% em servidores NVMe gerenciados',
+      '4 plataformas SaaS próprias em operação recorrente',
+      'Aquisição orgânica com SEO técnico, GEO e Google Meu Negócio',
+    ],
+    ctaLabel: 'Explorar Soluções',
+    ctaObjective: 'Assinar um SaaS',
     focusKeyword: 'engenharia saas e vps cpanel',
     secondaryKeywords: ['sistemas sob medida b2b', 'gestorplus', 'ozgestor crm', 'seo e geo'],
     seoTitle: 'OZCONECTA — Engenharia SaaS, Sistemas Sob Medida & VPS cPanel',
@@ -109,10 +356,23 @@ export const DEFAULT_SEO_PAGES: PageSeoRecord[] = [
     id: 'sistemas-saas',
     slug: '/sistemas-saas',
     navLabel: 'Sistemas & SaaS',
+    showInNav: true,
+    navOrder: 1,
     isCore: true,
+    published: true,
     pageHeadline: 'Produtos SaaS Prontos e Sistemas Web Sob Medida B2B',
     pageSubheadline:
       'Acelere sua operação com GestorPlus, OZGESTOR, Broox e OzMart ou construa portais proprietários em React, Node e Docker.',
+    bodyParagraphs: [
+      'Empresas em crescimento precisam escolher entre velocidade de implantação e flexibilidade operacional. Nossas plataformas SaaS atendem imediatamente rotinas financeiras, CRM e catálogos, enquanto os projetos sob medida resolvem regras exclusivas.',
+    ],
+    highlights: [
+      'Onboarding assistido em 24h a 48h nos produtos SaaS',
+      'Arquitetura full-stack modular sem código legado',
+      'Integração nativa entre Landing Pages (/l/*) e o funil OZGESTOR',
+    ],
+    ctaLabel: 'Simular SaaS ou Sistema',
+    ctaObjective: 'Site + Sistema Sob Medida',
     focusKeyword: 'sistemas saas e software sob medida',
     secondaryKeywords: ['gestorplus erp', 'ozgestor crm', 'broox', 'ozmart', 'desenvolvimento react node'],
     seoTitle: 'Sistemas & SaaS B2B | GestorPlus, OZGESTOR e Sob Medida — OZCONECTA',
@@ -150,10 +410,23 @@ export const DEFAULT_SEO_PAGES: PageSeoRecord[] = [
     id: 'vps-cpanel',
     slug: '/vps-cpanel',
     navLabel: 'VPS cPanel',
+    showInNav: true,
+    navOrder: 2,
     isCore: true,
+    published: true,
     pageHeadline: 'Hospedagem VPS Gerenciada com cPanel/WHM e Discos NVMe',
     pageSubheadline:
       'Servidores dedicados isolados para aplicações SaaS, WordPress de alta performance, APIs Node/Docker e e-commerces críticos.',
+    bodyParagraphs: [
+      'Hospedagens compartilhadas limitam I/O, derrubam o TTFB e prejudicam tanto a taxa de conversão quanto o posicionamento orgânico. Nossa VPS cPanel gerenciada entrega recursos KVM dedicados com suporte direto de engenharia.',
+    ],
+    highlights: [
+      'Virtualização KVM isolada sem vizinhos barulhentos',
+      'Discos NVMe RAID-10 corporativos e AutoSSL TLS 1.3',
+      'Backups automáticos diários externos e migração gratuita',
+    ],
+    ctaLabel: 'Dimensionar VPS cPanel',
+    ctaObjective: 'VPS cPanel Gerenciada',
     focusKeyword: 'hospedagem vps cpanel gerenciada',
     secondaryKeywords: ['vps nvme dedicada', 'cpanel whm gerenciado', 'autossl', 'backup diario vps'],
     seoTitle: 'VPS cPanel Gerenciada com NVMe e SLA 99.98% — OZCONECTA',
@@ -191,10 +464,23 @@ export const DEFAULT_SEO_PAGES: PageSeoRecord[] = [
     id: 'sites-lps',
     slug: '/sites-lps',
     navLabel: 'Sites & LPs',
+    showInNav: true,
+    navOrder: 3,
     isCore: true,
+    published: true,
     pageHeadline: 'Sites Institucionais & Landing Pages de Alta Conversão',
     pageSubheadline:
       'Páginas rápidas em React ou WordPress otimizado em VPS, com rotas /l/* integradas ao CRM OZGESTOR para reduzir o CAC.',
+    bodyParagraphs: [
+      'Projetamos sites corporativos e Landing Pages focadas em conversão B2B, com carregamento sub-segundo, marcação semântica completa e disparo imediato dos leads capturados para o pipeline comercial.',
+    ],
+    highlights: [
+      'Core Web Vitals acima de 95 no Desktop e Mobile',
+      'Rotas de campanha dedicadas (/l/*) com captura de UTMs',
+      'Suporte opcional a WordPress endurecido em VPS NVMe',
+    ],
+    ctaLabel: 'Orçar Site ou Landing Page',
+    ctaObjective: 'Landing Page + SEO/GEO',
     focusKeyword: 'landing page alta conversao b2b',
     secondaryKeywords: ['criacao de sites corporativos', 'rotas /l/*', 'wordpress gerenciado vps', 'core web vitals'],
     seoTitle: 'Sites & Landing Pages de Alta Conversão (/l/*) — OZCONECTA',
@@ -227,10 +513,23 @@ export const DEFAULT_SEO_PAGES: PageSeoRecord[] = [
     id: 'seo-geo',
     slug: '/seo-geo',
     navLabel: 'SEO & GEO',
+    showInNav: true,
+    navOrder: 4,
     isCore: true,
+    published: true,
     pageHeadline: 'Aquisição Orgânica: SEO Técnico, GEO para IAs & Google Meu Negócio',
     pageSubheadline:
       'Estruture sua presença digital para ranquear no Google, dominar buscas locais no Maps e ser citado por Gemini, ChatGPT e Perplexity.',
+    bodyParagraphs: [
+      'A descoberta B2B mudou: além dos links tradicionais do Google e do Google Maps, compradores consultam diretamente assistentes de IA. Estruturamos entidades Schema.org e fatos objetivos em cada rota para ampliar sua presença orgânica.',
+    ],
+    highlights: [
+      'Schema.org JSON-LD configurável página a página',
+      'Resumo factual e FAQ estruturada para citações em LLMs (GEO)',
+      'Integração direta com Google Meu Negócio e CRM OZGESTOR',
+    ],
+    ctaLabel: 'Auditar SEO & GEO do Projeto',
+    ctaObjective: 'Landing Page + SEO/GEO',
     focusKeyword: 'seo tecnico e geo para ias',
     secondaryKeywords: ['generative engine optimization', 'google meu negocio', 'schema json-ld', 'reducao de cac'],
     seoTitle: 'SEO Técnico, GEO (Busca por IA) & Google Meu Negócio — OZCONECTA',
@@ -268,10 +567,23 @@ export const DEFAULT_SEO_PAGES: PageSeoRecord[] = [
     id: 'projetos',
     slug: '/projetos',
     navLabel: 'Projetos',
+    showInNav: true,
+    navOrder: 5,
     isCore: true,
+    published: true,
     pageHeadline: 'Catálogo Completo: Produtos SaaS, Engenharia & Infraestrutura',
     pageSubheadline:
-      'Explore os 8 módulos e soluções em produção da OZCONECTA divididos por produtos SaaS, desenvolvimento sob medida e VPS cPanel.',
+      'Explore os módulos e soluções em produção da OZCONECTA divididos por produtos SaaS, desenvolvimento sob medida e VPS cPanel.',
+    bodyParagraphs: [
+      'Cada item do nosso ecossistema pode ser contratado isoladamente ou combinado em arquiteturas integradas de CRM, sistema web, Landing Pages SEO/GEO e hospedagem dedicada.',
+    ],
+    highlights: [
+      'Filtros interativos por SaaS, Sob Medida & LPs e VPS cPanel',
+      'Especificações técnicas e entregas transparentes por módulo',
+      'Gerenciamento dinâmico do catálogo diretamente pelo CMS',
+    ],
+    ctaLabel: 'Iniciar Novo Projeto',
+    ctaObjective: 'Site + Sistema Sob Medida',
     focusKeyword: 'ecossistema de projetos ozconecta',
     secondaryKeywords: ['catalogo saas', 'engenharia full-stack', 'planos vps cpanel', 'portfolio b2b'],
     seoTitle: 'Projetos & Catálogo de Soluções SaaS, Sob Medida e VPS — OZCONECTA',
@@ -303,10 +615,23 @@ export const DEFAULT_SEO_PAGES: PageSeoRecord[] = [
     id: 'processo',
     slug: '/processo',
     navLabel: 'Processo',
+    showInNav: true,
+    navOrder: 6,
     isCore: true,
+    published: true,
     pageHeadline: 'Processo de Engenharia em 4 Etapas & Roadmap MVP 2',
     pageSubheadline:
       'Do diagnóstico de escopo ao deploy monitorado em VPS cPanel, com evolução contínua para automação n8n e agentes de IA.',
+    bodyParagraphs: [
+      'Trabalhamos com sprints curtos, documentação técnica clara e foco em colocar software e infraestrutura em produção sem atrasos ou surpresas na entrega.',
+    ],
+    highlights: [
+      'Etapas transparentes com entregável definido em cada fase',
+      'Deploy assistido com SSL, backup e SEO técnico validados',
+      'Roadmap MVP 2 preparado para n8n e atendimento IA',
+    ],
+    ctaLabel: 'Agendar Diagnóstico',
+    ctaObjective: 'Site + Sistema Sob Medida',
     focusKeyword: 'processo de engenharia de software b2b',
     secondaryKeywords: ['etapas de desenvolvimento', 'deploy vps cpanel', 'automacao n8n', 'atendimento ia'],
     seoTitle: 'Processo de Entrega em 4 Etapas & Roadmap n8n/IA — OZCONECTA',
@@ -339,10 +664,23 @@ export const DEFAULT_SEO_PAGES: PageSeoRecord[] = [
     id: 'blog',
     slug: '/blog',
     navLabel: 'Blog',
+    showInNav: true,
+    navOrder: 7,
     isCore: true,
+    published: true,
     pageHeadline: 'Notas Técnicas: Engenharia SaaS, Cloud VPS e SEO/GEO',
     pageSubheadline:
       'Artigos práticos sobre arquitetura web, infraestrutura NVMe com cPanel e posicionamento em buscadores e IAs generativas.',
+    bodyParagraphs: [
+      'Publicamos guias objetivos baseados em problemas reais de operação B2B: redução de TTFB em servidores VPS, estruturação de dados para GEO e critérios de TCO para software.',
+    ],
+    highlights: [
+      'Guias práticos de GEO e dados estruturados JSON-LD',
+      'Comparativos técnicos de infraestrutura VPS NVMe',
+      'Decisões arquiteturais entre SaaS e desenvolvimento exclusivo',
+    ],
+    ctaLabel: 'Falar com Engenharia',
+    ctaObjective: 'Landing Page + SEO/GEO',
     focusKeyword: 'engenharia saas geo e vps cpanel',
     secondaryKeywords: ['artigos seo geo', 'vps nvme vs compartilhada', 'tco saas vs sob medida'],
     seoTitle: 'Blog Técnico | Engenharia SaaS, Cloud VPS & SEO/GEO — OZCONECTA',

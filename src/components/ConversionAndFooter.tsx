@@ -1,15 +1,22 @@
 import React from 'react';
 import { ArrowRight, Mail, MapPin, MessageCircle, Search, ShieldCheck } from 'lucide-react';
+import { CmsHomeContent, DEFAULT_HOME_CONTENT, PageSeoRecord } from '../../shared/seoTypes';
 import { WHATSAPP_DISPLAY, buildWhatsAppUrl } from '../data/ozData';
 import { OzGeometricLogo } from './Navbar';
 
 interface ConversionAndFooterProps {
+  homeContent?: CmsHomeContent;
+  navPages?: PageSeoRecord[];
   onRequestQuote: () => void;
   onOpenRoadmap: () => void;
   onNavigatePage: (slug: string) => void;
 }
 
+const CORE_SOLUTION_SLUGS = new Set(['/sistemas-saas', '/vps-cpanel', '/sites-lps', '/seo-geo']);
+
 export const ConversionAndFooter: React.FC<ConversionAndFooterProps> = ({
+  homeContent = DEFAULT_HOME_CONTENT,
+  navPages = [],
   onRequestQuote,
   onOpenRoadmap,
   onNavigatePage,
@@ -23,6 +30,12 @@ export const ConversionAndFooter: React.FC<ConversionAndFooterProps> = ({
     onNavigatePage(slug);
   };
 
+  const publishedPages = navPages.filter((p) => p.published);
+  const solutionPages = publishedPages.filter((p) => CORE_SOLUTION_SLUGS.has(p.slug));
+  const companyAndCustomPages = publishedPages.filter(
+    (p) => p.slug !== '/' && !CORE_SOLUTION_SLUGS.has(p.slug)
+  );
+
   return (
     <footer className="bg-[#09090B] text-[#F8FAFC]">
       {/* Dual Conversion Banner */}
@@ -32,13 +45,13 @@ export const ConversionAndFooter: React.FC<ConversionAndFooterProps> = ({
           <div className="bg-[#18181B] border border-[#F97316] rounded-xl p-7 sm:p-8 flex flex-col justify-between gap-6">
             <div className="space-y-3">
               <div className="font-mono text-xs text-[#F97316] tracking-wide">
-                ENGENHARIA SOB MEDIDA &amp; SAAS
+                {homeContent.bannerLeftKicker}
               </div>
               <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-white leading-tight text-balance">
-                Precisa de um Sistema Web ou SaaS Exclusivo?
+                {homeContent.bannerLeftTitle}
               </h2>
               <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
-                Solicite um escopo técnico personalizado com arquitetura React, Node/Express, Docker e deploy assistido em infraestrutura VPS dedicada.
+                {homeContent.bannerLeftDescription}
               </p>
             </div>
 
@@ -48,7 +61,7 @@ export const ConversionAndFooter: React.FC<ConversionAndFooterProps> = ({
                 onClick={onRequestQuote}
                 className="inline-flex items-center gap-2 bg-[#F97316] hover:bg-[#FF5500] text-white font-semibold text-sm px-6 py-3.5 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
-                <span>Solicitar Orçamento</span>
+                <span>{homeContent.bannerLeftCta}</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
@@ -58,13 +71,13 @@ export const ConversionAndFooter: React.FC<ConversionAndFooterProps> = ({
           <div className="bg-[#18181B] border border-[#DC2626] rounded-xl p-7 sm:p-8 flex flex-col justify-between gap-6">
             <div className="space-y-3">
               <div className="font-mono text-xs text-[#EF4444] tracking-wide">
-                ROADMAP DE EVOLUÇÃO · MVP 2
+                {homeContent.bannerRightKicker}
               </div>
               <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-white leading-tight text-balance">
-                Automação n8n &amp; Atendimento IA (MVP 2)
+                {homeContent.bannerRightTitle}
               </h2>
               <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
-                Antecipe a integração de agentes inteligentes no seu WhatsApp e CRM OZGESTOR para qualificar leads 24/7 sem perda de contexto comercial.
+                {homeContent.bannerRightDescription}
               </p>
             </div>
 
@@ -74,7 +87,7 @@ export const ConversionAndFooter: React.FC<ConversionAndFooterProps> = ({
                 onClick={onOpenRoadmap}
                 className="inline-flex items-center gap-2 bg-transparent hover:bg-[#09090B] text-[#F8FAFC] border border-[#DC2626] hover:border-[#EF4444] font-semibold text-sm px-6 py-3.5 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EF4444]"
               >
-                <span>Conhecer Roadmap</span>
+                <span>{homeContent.bannerRightCta}</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
@@ -103,50 +116,33 @@ export const ConversionAndFooter: React.FC<ConversionAndFooterProps> = ({
               </p>
             </div>
 
-            {/* Column 2: Soluções (Dedicated URLs) */}
+            {/* Column 2: Soluções (Dynamic from CMS) */}
             <div className="space-y-3.5">
               <h3 className="font-display font-bold text-sm text-white">Soluções</h3>
               <ul className="space-y-2.5 text-sm text-zinc-400">
-                <li>
-                  <a
-                    href="/sistemas-saas"
-                    onClick={(e) => handleAnchorRoute(e, '/sistemas-saas')}
-                    className="hover:text-[#F97316] transition-colors"
-                  >
-                    Produtos SaaS &amp; Sob Medida
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="/vps-cpanel"
-                    onClick={(e) => handleAnchorRoute(e, '/vps-cpanel')}
-                    className="hover:text-[#F97316] transition-colors"
-                  >
-                    VPS cPanel Gerenciada
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="/sites-lps"
-                    onClick={(e) => handleAnchorRoute(e, '/sites-lps')}
-                    className="hover:text-[#F97316] transition-colors"
-                  >
-                    Sites &amp; Landing Pages (/l/*)
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="/seo-geo"
-                    onClick={(e) => handleAnchorRoute(e, '/seo-geo')}
-                    className="hover:text-[#F97316] transition-colors"
-                  >
-                    SEO Técnico &amp; GEO
-                  </a>
-                </li>
+                {(solutionPages.length > 0
+                  ? solutionPages
+                  : [
+                      { slug: '/sistemas-saas', navLabel: 'Produtos SaaS & Sob Medida' },
+                      { slug: '/vps-cpanel', navLabel: 'VPS cPanel Gerenciada' },
+                      { slug: '/sites-lps', navLabel: 'Sites & Landing Pages (/l/*)' },
+                      { slug: '/seo-geo', navLabel: 'SEO Técnico & GEO' },
+                    ]
+                ).map((item) => (
+                  <li key={item.slug}>
+                    <a
+                      href={item.slug}
+                      onClick={(e) => handleAnchorRoute(e, item.slug)}
+                      className="hover:text-[#F97316] transition-colors"
+                    >
+                      {item.navLabel}
+                    </a>
+                  </li>
+                ))}
               </ul>
             </div>
 
-            {/* Column 3: Empresa (Dedicated URLs + Yoast SEO/GEO Panel) */}
+            {/* Column 3: Empresa & CMS Pages */}
             <div className="space-y-3.5">
               <h3 className="font-display font-bold text-sm text-white">Empresa</h3>
               <ul className="space-y-2.5 text-sm text-zinc-400">
@@ -159,33 +155,24 @@ export const ConversionAndFooter: React.FC<ConversionAndFooterProps> = ({
                     Início / Visão Geral
                   </a>
                 </li>
-                <li>
-                  <a
-                    href="/projetos"
-                    onClick={(e) => handleAnchorRoute(e, '/projetos')}
-                    className="hover:text-[#F97316] transition-colors"
-                  >
-                    Projetos
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="/processo"
-                    onClick={(e) => handleAnchorRoute(e, '/processo')}
-                    className="hover:text-[#F97316] transition-colors"
-                  >
-                    Processo
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="/blog"
-                    onClick={(e) => handleAnchorRoute(e, '/blog')}
-                    className="hover:text-[#F97316] transition-colors"
-                  >
-                    Blog
-                  </a>
-                </li>
+                {(companyAndCustomPages.length > 0
+                  ? companyAndCustomPages
+                  : [
+                      { slug: '/projetos', navLabel: 'Projetos' },
+                      { slug: '/processo', navLabel: 'Processo' },
+                      { slug: '/blog', navLabel: 'Blog' },
+                    ]
+                ).map((item) => (
+                  <li key={item.slug}>
+                    <a
+                      href={item.slug}
+                      onClick={(e) => handleAnchorRoute(e, item.slug)}
+                      className="hover:text-[#F97316] transition-colors"
+                    >
+                      {item.navLabel}
+                    </a>
+                  </li>
+                ))}
                 <li className="pt-1">
                   <a
                     href="/admin-seo"
@@ -193,7 +180,7 @@ export const ConversionAndFooter: React.FC<ConversionAndFooterProps> = ({
                     className="inline-flex items-center gap-1.5 text-xs font-mono text-[#F97316] hover:text-[#FF5500] transition-colors"
                   >
                     <Search className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Painel SEO &amp; GEO (Yoast)</span>
+                    <span>Gerenciador CMS &amp; SEO/GEO</span>
                   </a>
                 </li>
               </ul>

@@ -1,11 +1,28 @@
 import React, { useState } from 'react';
 import { ArrowRight, Check, Database, Globe, MapPin, Server } from 'lucide-react';
-import { ACQUISITION_STAGES, PROCESS_STEPS } from '../data/ozData';
+import { CmsHomeContent, DEFAULT_HOME_CONTENT } from '../../shared/seoTypes';
+import { ACQUISITION_STAGES } from '../data/ozData';
 
-export const AcquisitionAndProcess: React.FC = () => {
+interface AcquisitionAndProcessProps {
+  homeContent?: CmsHomeContent;
+}
+
+export const AcquisitionAndProcess: React.FC<AcquisitionAndProcessProps> = ({
+  homeContent = DEFAULT_HOME_CONTENT,
+}) => {
   const [selectedStageId, setSelectedStageId] = useState<string>(ACQUISITION_STAGES[0].id);
   const activeStage =
     ACQUISITION_STAGES.find((stage) => stage.id === selectedStageId) ?? ACQUISITION_STAGES[0];
+
+  const bullets =
+    homeContent.acquisitionBullets.length > 0
+      ? homeContent.acquisitionBullets
+      : DEFAULT_HOME_CONTENT.acquisitionBullets;
+
+  const processSteps =
+    homeContent.processSteps.length > 0
+      ? homeContent.processSteps
+      : DEFAULT_HOME_CONTENT.processSteps;
 
   const getStageIcon = (id: string) => {
     switch (id) {
@@ -28,22 +45,18 @@ export const AcquisitionAndProcess: React.FC = () => {
           {/* Left Explanation */}
           <div className="lg:col-span-5 space-y-5">
             <div className="font-mono text-xs text-[#F97316] font-medium tracking-wide">
-              MOTOR DE AQUISIÇÃO ORGÂNICA
+              {homeContent.acquisitionKicker}
             </div>
             <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[#0F172A] tracking-tight leading-tight text-balance">
-              Visibilidade em SEO, GEO e Google Meu Negócio conectada ao CRM
+              {homeContent.acquisitionTitle}
             </h2>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              Não entregamos páginas isoladas. Cada Landing Page (<span className="font-mono text-xs bg-slate-200/70 px-1.5 py-0.5 rounded text-[#0F172A]">/l/*</span>) nasce estruturada para ranquear no Google, converter tráfego local do Maps e ser recomendada por motores de IA generativa (ChatGPT, Gemini, Perplexity), reduzindo o CAC antes de enviar o lead direto para o OZGESTOR.
+              {homeContent.acquisitionDescription}
             </p>
 
             <ul className="space-y-3 pt-2 text-sm text-slate-700">
-              {[
-                'Arquitetura semântica e Schema.org (JSON-LD) pronta para buscas de IA (GEO)',
-                'Rotas dedicadas (/l/*) com Core Web Vitals otimizado em React ou WordPress VPS',
-                'Envio instantâneo de leads qualificados para o pipeline do OZGESTOR',
-              ].map((item) => (
-                <li key={item} className="flex items-start gap-2.5">
+              {bullets.map((item, idx) => (
+                <li key={`${item}-${idx}`} className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-[#F97316] shrink-0 mt-0.5" aria-hidden="true" />
                   <span>{item}</span>
                 </li>
@@ -151,26 +164,26 @@ export const AcquisitionAndProcess: React.FC = () => {
           </div>
         </div>
 
-        {/* Bottom Block: 4-Step Delivery Process */}
+        {/* Bottom Block: Delivery Process */}
         <div id="processo" className="pt-12 border-t border-[#E2E8F0] space-y-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2">
               <div className="font-mono text-xs text-[#DC2626] font-medium tracking-wide">
-                MÉTODO DE EXECUÇÃO
+                {homeContent.processKicker}
               </div>
               <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[#0F172A] tracking-tight">
-                Processo de Entrega em 4 Etapas
+                {homeContent.processTitle}
               </h2>
             </div>
             <p className="text-sm text-slate-600 max-w-md">
-              Do levantamento de requisitos ao deploy em VPS cPanel gerenciada, com visibilidade semanal de escopo.
+              {homeContent.processSubtitle}
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {PROCESS_STEPS.map((step) => (
+            {processSteps.map((step, idx) => (
               <div
-                key={step.number}
+                key={`${step.number}-${idx}`}
                 className="bg-white border border-[#E2E8F0] rounded-xl p-5 flex flex-col justify-between gap-4"
               >
                 <div className="space-y-3">

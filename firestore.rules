@@ -1,0 +1,327 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Reusable Security Primitives ---
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isVerifiedAdminEmail() {
+      return isVerifiedUser() && request.auth.token.email == 'ozconecta@gmail.com';
+    }
+
+    function isAdmin() {
+      return isVerifiedAdminEmail() || (isVerifiedUser() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    function isBoundedStringList(arr, maxLen) {
+      return arr is list && arr.size() <= maxLen && (arr.size() == 0 || (arr[0] is string && arr[0].size() <= 500));
+    }
+
+    function isBoundedMapList(arr, maxLen) {
+      return arr is list && arr.size() <= maxLen && (arr.size() == 0 || arr[0] is map);
+    }
+
+    // --- Validation Blueprints ---
+    function isValidCmsPage(data, pageId) {
+      return data.keys().hasAll([
+        'id', 'slug', 'navLabel', 'showInNav', 'navOrder', 'isCore', 'published',
+        'pageHeadline', 'pageSubheadline', 'bodyParagraphs', 'highlights',
+        'ctaLabel', 'ctaObjective', 'focusKeyword', 'secondaryKeywords',
+        'seoTitle', 'metaDescription', 'canonicalUrl', 'robots',
+        'ogTitle', 'ogDescription', 'schemaType', 'geoRegion',
+        'geoSummary', 'geoFacts', 'faqItems', 'updatedByUid', 'createdAt', 'updatedAt'
+      ]) && data.keys().hasOnly([
+        'id', 'slug', 'navLabel', 'showInNav', 'navOrder', 'isCore', 'published',
+        'pageHeadline', 'pageSubheadline', 'bodyParagraphs', 'highlights',
+        'ctaLabel', 'ctaObjective', 'focusKeyword', 'secondaryKeywords',
+        'seoTitle', 'metaDescription', 'canonicalUrl', 'robots',
+        'ogTitle', 'ogDescription', 'schemaType', 'geoRegion',
+        'geoSummary', 'geoFacts', 'faqItems', 'updatedByUid', 'createdAt', 'updatedAt'
+      ]) &&
+      isValidId(data.id) &&
+      data.id == pageId &&
+      data.slug is string && data.slug.size() >= 1 && data.slug.size() <= 160 && data.slug.matches('^\\/[a-zA-Z0-9\\-\\/]*$') &&
+      data.navLabel is string && data.navLabel.size() >= 1 && data.navLabel.size() <= 60 &&
+      data.showInNav is bool &&
+      data.navOrder is number && data.navOrder >= 0 && data.navOrder <= 1000 &&
+      data.isCore is bool &&
+      data.published is bool &&
+      data.pageHeadline is string && data.pageHeadline.size() >= 1 && data.pageHeadline.size() <= 200 &&
+      data.pageSubheadline is string && data.pageSubheadline.size() <= 600 &&
+      isBoundedStringList(data.bodyParagraphs, 12) &&
+      isBoundedStringList(data.highlights, 12) &&
+      data.ctaLabel is string && data.ctaLabel.size() <= 80 &&
+      data.ctaObjective is string && data.ctaObjective.size() <= 80 &&
+      data.focusKeyword is string && data.focusKeyword.size() <= 120 &&
+      isBoundedStringList(data.secondaryKeywords, 15) &&
+      data.seoTitle is string && data.seoTitle.size() >= 1 && data.seoTitle.size() <= 140 &&
+      data.metaDescription is string && data.metaDescription.size() >= 1 && data.metaDescription.size() <= 320 &&
+      data.canonicalUrl is string && data.canonicalUrl.size() <= 300 &&
+      data.robots in ['index, follow', 'noindex, follow', 'noindex, nofollow'] &&
+      data.ogTitle is string && data.ogTitle.size() <= 140 &&
+      data.ogDescription is string && data.ogDescription.size() <= 320 &&
+      data.schemaType in ['Organization', 'WebPage', 'SoftwareApplication', 'Service', 'CollectionPage', 'Blog'] &&
+      data.geoRegion is string && data.geoRegion.size() <= 120 &&
+      data.geoSummary is string && data.geoSummary.size() <= 1200 &&
+      isBoundedStringList(data.geoFacts, 15) &&
+      isBoundedMapList(data.faqItems, 15) &&
+      data.updatedByUid is string && data.updatedByUid == request.auth.uid &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidCmsHome(data, docId) {
+      return data.keys().hasAll([
+        'id', 'heroSlides', 'heroPrimaryCta', 'heroSecondaryCta', 'diagnosticTitle',
+        'verticalCardKicker', 'verticalCardTitle', 'verticalCardSubtitle', 'verticalMetrics',
+        'pillarsKicker', 'pillarsTitle', 'mvp1Pillars',
+        'catalogKicker', 'catalogTitle', 'catalogSubtitle',
+        'acquisitionKicker', 'acquisitionTitle', 'acquisitionDescription', 'acquisitionBullets',
+        'processKicker', 'processTitle', 'processSubtitle', 'processSteps',
+        'bannerLeftKicker', 'bannerLeftTitle', 'bannerLeftDescription', 'bannerLeftCta',
+        'bannerRightKicker', 'bannerRightTitle', 'bannerRightDescription', 'bannerRightCta',
+        'updatedByUid', 'createdAt', 'updatedAt'
+      ]) && data.keys().hasOnly([
+        'id', 'heroSlides', 'heroPrimaryCta', 'heroSecondaryCta', 'diagnosticTitle',
+        'verticalCardKicker', 'verticalCardTitle', 'verticalCardSubtitle', 'verticalMetrics',
+        'pillarsKicker', 'pillarsTitle', 'mvp1Pillars',
+        'catalogKicker', 'catalogTitle', 'catalogSubtitle',
+        'acquisitionKicker', 'acquisitionTitle', 'acquisitionDescription', 'acquisitionBullets',
+        'processKicker', 'processTitle', 'processSubtitle', 'processSteps',
+        'bannerLeftKicker', 'bannerLeftTitle', 'bannerLeftDescription', 'bannerLeftCta',
+        'bannerRightKicker', 'bannerRightTitle', 'bannerRightDescription', 'bannerRightCta',
+        'updatedByUid', 'createdAt', 'updatedAt'
+      ]) &&
+      isValidId(data.id) &&
+      data.id == docId &&
+      isBoundedMapList(data.heroSlides, 6) && data.heroSlides.size() >= 1 &&
+      data.heroPrimaryCta is string && data.heroPrimaryCta.size() >= 1 && data.heroPrimaryCta.size() <= 60 &&
+      data.heroSecondaryCta is string && data.heroSecondaryCta.size() >= 1 && data.heroSecondaryCta.size() <= 60 &&
+      data.diagnosticTitle is string && data.diagnosticTitle.size() >= 1 && data.diagnosticTitle.size() <= 140 &&
+      data.verticalCardKicker is string && data.verticalCardKicker.size() <= 100 &&
+      data.verticalCardTitle is string && data.verticalCardTitle.size() >= 1 && data.verticalCardTitle.size() <= 180 &&
+      data.verticalCardSubtitle is string && data.verticalCardSubtitle.size() <= 400 &&
+      isBoundedMapList(data.verticalMetrics, 8) &&
+      data.pillarsKicker is string && data.pillarsKicker.size() <= 100 &&
+      data.pillarsTitle is string && data.pillarsTitle.size() >= 1 && data.pillarsTitle.size() <= 180 &&
+      isBoundedMapList(data.mvp1Pillars, 8) &&
+      data.catalogKicker is string && data.catalogKicker.size() <= 100 &&
+      data.catalogTitle is string && data.catalogTitle.size() >= 1 && data.catalogTitle.size() <= 180 &&
+      data.catalogSubtitle is string && data.catalogSubtitle.size() <= 400 &&
+      data.acquisitionKicker is string && data.acquisitionKicker.size() <= 100 &&
+      data.acquisitionTitle is string && data.acquisitionTitle.size() >= 1 && data.acquisitionTitle.size() <= 180 &&
+      data.acquisitionDescription is string && data.acquisitionDescription.size() <= 800 &&
+      isBoundedStringList(data.acquisitionBullets, 8) &&
+      data.processKicker is string && data.processKicker.size() <= 100 &&
+      data.processTitle is string && data.processTitle.size() >= 1 && data.processTitle.size() <= 180 &&
+      data.processSubtitle is string && data.processSubtitle.size() <= 300 &&
+      isBoundedMapList(data.processSteps, 8) &&
+      data.bannerLeftKicker is string && data.bannerLeftKicker.size() <= 100 &&
+      data.bannerLeftTitle is string && data.bannerLeftTitle.size() >= 1 && data.bannerLeftTitle.size() <= 180 &&
+      data.bannerLeftDescription is string && data.bannerLeftDescription.size() <= 400 &&
+      data.bannerLeftCta is string && data.bannerLeftCta.size() >= 1 && data.bannerLeftCta.size() <= 60 &&
+      data.bannerRightKicker is string && data.bannerRightKicker.size() <= 100 &&
+      data.bannerRightTitle is string && data.bannerRightTitle.size() >= 1 && data.bannerRightTitle.size() <= 180 &&
+      data.bannerRightDescription is string && data.bannerRightDescription.size() <= 400 &&
+      data.bannerRightCta is string && data.bannerRightCta.size() >= 1 && data.bannerRightCta.size() <= 60 &&
+      data.updatedByUid is string && data.updatedByUid == request.auth.uid &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidCatalogItem(data, itemId) {
+      return data.keys().hasAll([
+        'id', 'name', 'category', 'badgeText', 'badgeVariant', 'description',
+        'stack', 'contractModel', 'priceIndicator', 'objectivePreset', 'previewKind',
+        'highlights', 'deliverables', 'architectureNote', 'sortOrder',
+        'updatedByUid', 'createdAt', 'updatedAt'
+      ]) && data.keys().hasOnly([
+        'id', 'name', 'category', 'badgeText', 'badgeVariant', 'description',
+        'stack', 'contractModel', 'priceIndicator', 'objectivePreset', 'previewKind',
+        'highlights', 'deliverables', 'architectureNote', 'sortOrder',
+        'updatedByUid', 'createdAt', 'updatedAt'
+      ]) &&
+      isValidId(data.id) &&
+      data.id == itemId &&
+      data.name is string && data.name.size() >= 1 && data.name.size() <= 100 &&
+      data.category in ['saas', 'sob-medida', 'vps'] &&
+      data.badgeText is string && data.badgeText.size() >= 1 && data.badgeText.size() <= 40 &&
+      data.badgeVariant in ['orange', 'red', 'white', 'gray'] &&
+      data.description is string && data.description.size() >= 1 && data.description.size() <= 400 &&
+      isBoundedStringList(data.stack, 8) &&
+      data.contractModel is string && data.contractModel.size() >= 1 && data.contractModel.size() <= 80 &&
+      data.priceIndicator is string && data.priceIndicator.size() >= 1 && data.priceIndicator.size() <= 80 &&
+      data.objectivePreset in ['Assinar um SaaS', 'Site + Sistema Sob Medida', 'VPS cPanel Gerenciada', 'Landing Page + SEO/GEO'] &&
+      data.previewKind in ['gestorplus', 'ozgestor', 'broox', 'ozmart', 'custom', 'landing', 'vps-start', 'vps-pro'] &&
+      isBoundedStringList(data.highlights, 8) &&
+      isBoundedStringList(data.deliverables, 8) &&
+      data.architectureNote is string && data.architectureNote.size() <= 300 &&
+      data.sortOrder is number && data.sortOrder >= 0 && data.sortOrder <= 1000 &&
+      data.updatedByUid is string && data.updatedByUid == request.auth.uid &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidLead(data) {
+      return data.keys().hasAll([
+        'source', 'name', 'company', 'email', 'whatsapp',
+        'objective', 'timing', 'notes', 'pageSlug', 'createdAt'
+      ]) && data.keys().hasOnly([
+        'source', 'name', 'company', 'email', 'whatsapp',
+        'objective', 'timing', 'notes', 'pageSlug', 'createdAt'
+      ]) &&
+      data.source in ['diagnostico', 'roadmap', 'consultor-virtual'] &&
+      data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+      data.company is string && data.company.size() <= 120 &&
+      data.email is string && data.email.size() <= 160 &&
+      data.whatsapp is string && data.whatsapp.size() <= 40 &&
+      data.objective is string && data.objective.size() <= 120 &&
+      data.timing is string && data.timing.size() <= 60 &&
+      data.notes is string && data.notes.size() <= 1000 &&
+      data.pageSlug is string && data.pageSlug.size() >= 1 && data.pageSlug.size() <= 160 &&
+      data.createdAt is timestamp;
+    }
+
+    function isValidAdmin(data, adminId) {
+      return data.keys().hasAll(['uid', 'email', 'createdAt']) &&
+        data.keys().hasOnly(['uid', 'email', 'createdAt']) &&
+        isValidId(data.uid) &&
+        data.uid == adminId &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 160 &&
+        data.createdAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+
+    // Startup connectivity check
+    match /test/{docId} {
+      allow get: if docId == 'connection';
+    }
+
+    // Editable CMS Pages (Public read of published pages; Admin full CRUD)
+    match /cms_pages/{pageId} {
+      allow get: if isValidId(pageId) && (existing().published == true || isAdmin());
+      allow list: if existing().published == true || isVerifiedAdminEmail();
+      allow create: if isAdmin() &&
+        isValidId(pageId) &&
+        isValidCmsPage(incoming(), pageId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() &&
+        isValidId(pageId) &&
+        isValidCmsPage(incoming(), pageId) &&
+        incoming().id == existing().id &&
+        incoming().isCore == existing().isCore &&
+        (!existing().isCore || incoming().slug == existing().slug) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'slug', 'navLabel', 'showInNav', 'navOrder', 'published',
+          'pageHeadline', 'pageSubheadline', 'bodyParagraphs', 'highlights',
+          'ctaLabel', 'ctaObjective', 'focusKeyword', 'secondaryKeywords',
+          'seoTitle', 'metaDescription', 'canonicalUrl', 'robots',
+          'ogTitle', 'ogDescription', 'schemaType', 'geoRegion',
+          'geoSummary', 'geoFacts', 'faqItems', 'updatedByUid', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(pageId) && existing().isCore == false;
+    }
+
+    // Editable Home Page Sections (Public read; Admin create/update)
+    match /cms_home/{docId} {
+      allow get: if isValidId(docId);
+      allow list: if true;
+      allow create: if isAdmin() &&
+        isValidId(docId) &&
+        isValidCmsHome(incoming(), docId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() &&
+        isValidId(docId) &&
+        isValidCmsHome(incoming(), docId) &&
+        incoming().id == existing().id &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'heroSlides', 'heroPrimaryCta', 'heroSecondaryCta', 'diagnosticTitle',
+          'verticalCardKicker', 'verticalCardTitle', 'verticalCardSubtitle', 'verticalMetrics',
+          'pillarsKicker', 'pillarsTitle', 'mvp1Pillars',
+          'catalogKicker', 'catalogTitle', 'catalogSubtitle',
+          'acquisitionKicker', 'acquisitionTitle', 'acquisitionDescription', 'acquisitionBullets',
+          'processKicker', 'processTitle', 'processSubtitle', 'processSteps',
+          'bannerLeftKicker', 'bannerLeftTitle', 'bannerLeftDescription', 'bannerLeftCta',
+          'bannerRightKicker', 'bannerRightTitle', 'bannerRightDescription', 'bannerRightCta',
+          'updatedByUid', 'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    // Editable Catalog Offerings (Public read; Admin full CRUD)
+    match /cms_catalog/{itemId} {
+      allow get: if isValidId(itemId);
+      allow list: if true;
+      allow create: if isAdmin() &&
+        isValidId(itemId) &&
+        isValidCatalogItem(incoming(), itemId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() &&
+        isValidId(itemId) &&
+        isValidCatalogItem(incoming(), itemId) &&
+        incoming().id == existing().id &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'category', 'badgeText', 'badgeVariant', 'description',
+          'stack', 'contractModel', 'priceIndicator', 'objectivePreset', 'previewKind',
+          'highlights', 'deliverables', 'architectureNote', 'sortOrder',
+          'updatedByUid', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(itemId);
+    }
+
+    // Lead Submissions (Public create only; Admin read & delete; PII protected)
+    match /leads/{leadId} {
+      allow get: if isAdmin() && isValidId(leadId);
+      allow list: if isVerifiedAdminEmail();
+      allow create: if isValidId(leadId) &&
+        isValidLead(incoming()) &&
+        incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(leadId);
+    }
+
+    // Admin Allowlist
+    match /admins/{adminId} {
+      allow get: if isAdmin() && isValidId(adminId);
+      allow list: if isVerifiedAdminEmail();
+      allow create: if isVerifiedAdminEmail() &&
+        isValidId(adminId) &&
+        isValidAdmin(incoming(), adminId) &&
+        incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isVerifiedAdminEmail() && isValidId(adminId);
+    }
+  }
+}

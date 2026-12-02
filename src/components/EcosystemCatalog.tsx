@@ -1,8 +1,13 @@
 import React from 'react';
 import { ArrowUpRight, Cpu, Globe, Kanban, Package, Server, Shield, TrendingUp } from 'lucide-react';
+import { DEFAULT_HOME_CONTENT } from '../../shared/seoTypes';
 import { CATALOG_ITEMS, CatalogCategory, CatalogItem } from '../data/ozData';
 
 interface EcosystemCatalogProps {
+  items?: CatalogItem[];
+  kicker?: string;
+  title?: string;
+  subtitle?: string;
   activeTab: CatalogCategory;
   onTabChange: (tab: CatalogCategory) => void;
   onSelectItem: (item: CatalogItem) => void;
@@ -212,14 +217,19 @@ const CardMiniPreview: React.FC<{ kind: CatalogItem['previewKind'] }> = ({ kind 
 };
 
 export const EcosystemCatalog: React.FC<EcosystemCatalogProps> = ({
+  items,
+  kicker = DEFAULT_HOME_CONTENT.catalogKicker,
+  title = DEFAULT_HOME_CONTENT.catalogTitle,
+  subtitle = DEFAULT_HOME_CONTENT.catalogSubtitle,
   activeTab,
   onTabChange,
   onSelectItem,
 }) => {
+  const sourceItems = items && items.length > 0 ? items : CATALOG_ITEMS;
   const filteredItems =
     activeTab === 'todos'
-      ? CATALOG_ITEMS
-      : CATALOG_ITEMS.filter((item) => item.category === activeTab);
+      ? sourceItems
+      : sourceItems.filter((item) => item.category === activeTab);
 
   return (
     <section id="catalogo" className="bg-[#111827] text-[#F8FAFC] py-20 lg:py-24 border-b border-[#27272A]">
@@ -227,13 +237,13 @@ export const EcosystemCatalog: React.FC<EcosystemCatalogProps> = ({
         {/* Centered Header */}
         <div className="max-w-3xl mx-auto text-center space-y-3">
           <div className="font-mono text-xs text-[#F97316] tracking-wide">
-            SOLUÇÕES EM PRODUÇÃO
+            {kicker}
           </div>
           <h2 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-white tracking-tight text-balance">
-            Ecossistema de Produtos SaaS, Engenharia &amp; Infraestrutura
+            {title}
           </h2>
           <p className="text-sm sm:text-base text-zinc-300">
-            Escolha plataformas prontas por assinatura, projetos de software exclusivos ou servidores VPS cPanel gerenciados.
+            {subtitle}
           </p>
         </div>
 
